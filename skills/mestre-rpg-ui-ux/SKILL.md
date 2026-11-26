@@ -92,9 +92,9 @@ Componentes de domínio na raiz de `site/src/`: `FichaForm`,
 
 - Reutilize `Modal`, `IconeInterface`, componentes de página
   existentes; siga `estilos.css`/`identidade-visual.css`.
-- `vercel-react-best-practices` + `web-design-guidelines` (skills
-  públicas instaladas) guiam revisão; `React.lazy` já usado para
-  física (`MesaDadosFisicaLazy`) — manter code-splitting de three.js.
+- `react`, `styling-and-design-tokens`, `accessibility` (skills
+  públicas instaladas) guiam revisão; code-splitting de three.js é
+  obrigatório (`MesaDadosFisicaLazy`).
 - Estados de carga/erro/vazio são obrigatórios em telas novas
   (`ErrorBoundary.tsx` existe na raiz).
 

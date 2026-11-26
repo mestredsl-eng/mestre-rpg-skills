@@ -19,15 +19,20 @@ versão (commit) e destino. Resumo das 12 obrigatórias:
 | Superpowers | pacote completo (15 skills) | `obra/superpowers` |
 | Systematic Debugging | `systematic-debugging` | `obra/superpowers` |
 | Test-Driven Development | `test-driven-development` | `obra/superpowers` |
-| React Best Practices | `vercel-react-best-practices` | `vercel-labs/agent-skills` |
+| React Best Practices | `react` | `danielteles/awesome-agent-skills` |
 | Core TypeScript | `core-typescript` | `danielteles/awesome-agent-skills` |
 | Architecture and Design | `architecture-and-design` | `danielteles/awesome-agent-skills` |
 | Test Quality | `test-quality` | `danielteles/awesome-agent-skills` |
 | E2E Testing | `e2e-testing` | `danielteles/awesome-agent-skills` |
 | Database Schema | `database-schema-reviewer` *(substituição)* | `kvsankar/agent-reviewer-skills` |
-| Frontend Design | `web-design-guidelines` *(substituição)* | `vercel-labs/agent-skills` |
+| Frontend Design | `styling-and-design-tokens` + `accessibility` *(substituição)* | `danielteles/awesome-agent-skills` |
 | Playwright | `playwright-test-reviewer` *(substituição)* | `kvsankar/agent-reviewer-skills` |
 | Code Review | `requesting-code-review` + `receiving-code-review` + `frontend-code-review` | `obra/superpowers` + `danielteles/awesome-agent-skills` |
+
+> Licenciamento: `vercel-labs/agent-skills` não declara LICENSE e foi
+> **substituído** por equivalentes CC-BY-4.0 (ver
+> `validation/RELATORIO_VALIDACAO.md` §3). Todas as 25 skills públicas
+> instaladas têm licença MIT ou CC-BY-4.0.
 
 ### Skills exclusivas (neste repositório)
 
@@ -49,8 +54,7 @@ demanda — não precisa de instalação prévia).
 ```bash
 # Skills públicas (global, todos os agentes detectados nesta máquina)
 npx skills add obra/superpowers -g -a '*' -s '*'
-npx skills add vercel-labs/agent-skills -g -a '*' -s vercel-react-best-practices -s web-design-guidelines
-npx skills add danielteles/awesome-agent-skills -g -a '*' -s core-typescript -s architecture-and-design -s test-quality -s e2e-testing -s frontend-code-review
+npx skills add danielteles/awesome-agent-skills -g -a '*' -s react -s core-typescript -s architecture-and-design -s test-quality -s e2e-testing -s frontend-code-review -s styling-and-design-tokens -s accessibility
 npx skills add kvsankar/agent-reviewer-skills -g -a '*' -s database-schema-reviewer -s playwright-test-reviewer
 
 # Skills exclusivas (este repositório)

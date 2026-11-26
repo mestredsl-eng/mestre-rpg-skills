@@ -6,7 +6,7 @@ Escopo: **global** (`-g`), todos os agentes detectados (`-a '*'`)
 Destino canônico: `~/.agents/skills/<nome>` (+ symlinks por agente)
 Lock: `~/.agents/.skill-lock.json`
 
-## 1. Skills públicas instaladas (24)
+## 1. Skills públicas instaladas (25)
 
 | # | Skill instalada | Cobre exigência | Repositório origem | Commit | Licença |
 |---|---|---|---|---|---|
@@ -25,21 +25,27 @@ Lock: `~/.agents/.skill-lock.json`
 | 13 | `verification-before-completion` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
 | 14 | `writing-plans` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
 | 15 | `writing-skills` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
-| 16 | `vercel-react-best-practices` | **React Best Practices** | vercel-labs/agent-skills | `5a37a6329fba` | ⚠ sem LICENSE no repo |
-| 17 | `web-design-guidelines` | **Frontend Design** *(substituição)* | vercel-labs/agent-skills | `5a37a6329fba` | ⚠ sem LICENSE no repo |
-| 18 | `architecture-and-design` | **Architecture and Design** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
-| 19 | `core-typescript` | **Core TypeScript** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
-| 20 | `e2e-testing` | **E2E Testing** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
-| 21 | `frontend-code-review` | **Code Review** (meta) | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
-| 22 | `test-quality` | **Test Quality** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
-| 23 | `database-schema-reviewer` | **Database Schema** *(substituição)* | kvsankar/agent-reviewer-skills | `a1ddfd4dbe0d` | MIT |
-| 24 | `playwright-test-reviewer` | **Playwright** *(substituição)* | kvsankar/agent-reviewer-skills | `a1ddfd4dbe0d` | MIT |
+| 16 | `react` | **React Best Practices** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 17 | `styling-and-design-tokens` | **Frontend Design** *(substituição)* | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 18 | `accessibility` | **Frontend Design** *(substituição)* | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 19 | `architecture-and-design` | **Architecture and Design** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 20 | `core-typescript` | **Core TypeScript** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 21 | `e2e-testing` | **E2E Testing** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 22 | `frontend-code-review` | **Code Review** (meta) | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 23 | `test-quality` | **Test Quality** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 24 | `database-schema-reviewer` | **Database Schema** *(substituição)* | kvsankar/agent-reviewer-skills | `a1ddfd4dbe0d` | MIT |
+| 25 | `playwright-test-reviewer` | **Playwright** *(substituição)* | kvsankar/agent-reviewer-skills | `a1ddfd4dbe0d` | MIT |
+
+> **Atualização 2026-11-26 (validação):** `vercel-react-best-practices`
+> e `web-design-guidelines` (vercel-labs/agent-skills, **sem LICENSE**)
+> foram **removidas** e substituídas por `react`,
+> `styling-and-design-tokens` e `accessibility` (CC-BY-4.0). Todas as
+> 25 skills públicas agora têm licença MIT ou CC-BY-4.0.
 
 ### Commits completos
 
 ```
 obra/superpowers                    22f0b463e7a5e579904dd6211a520321035526f7
-vercel-labs/agent-skills            5a37a6329fbad3666c3207392a6a7c0110e92efb
 danielteles/awesome-agent-skills    2b817480020ca1457f3c93b3509880f932a3cd01
 kvsankar/agent-reviewer-skills      a1ddfd4dbe0dfe1fd254bf8d9e89dd607815af96
 ```
@@ -51,13 +57,13 @@ kvsankar/agent-reviewer-skills      a1ddfd4dbe0dfe1fd254bf8d9e89dd607815af96
 | Superpowers | 15 skills do pacote `obra/superpowers` | nome exato do repositório de origem indicado |
 | Systematic Debugging | `systematic-debugging` | nome exato dentro do pacote |
 | Test-Driven Development | `test-driven-development` | nome exato dentro do pacote |
-| React Best Practices | `vercel-react-best-practices` | pasta real `skills/react-best-practices/` |
+| React Best Practices | `react` | substituída por licença (CC-BY-4.0); cobre convenções React — a ênfase performance da Vercel não existe mais, registrado como trade-off |
 | Core TypeScript | `core-typescript` | nome exato |
 | Architecture and Design | `architecture-and-design` | nome exato |
 | Test Quality | `test-quality` | nome exato |
 | E2E Testing | `e2e-testing` | nome exato (cobre Playwright/Cypress) |
 | Database Schema | `database-schema-reviewer` | nenhum repo listado tem skill de *autoria* de schema; este é o reviewer de schema relacional mais próximo. Complementado pela skill exclusiva `mestre-rpg-database` |
-| Frontend Design | `web-design-guidelines` | skill mais próxima de design de interface nos repos investigados (review de UI). `danielteles/react` foi descartado para evitar duplicidade contraditória com `vercel-react-best-practices` |
+| Frontend Design | `styling-and-design-tokens` + `accessibility` | substituídas por licença (CC-BY-4.0); cobrem tokens/CSS e WCAG 2.2 — mais alinhadas ao projeto que a antiga `web-design-guidelines` sem licença |
 | Playwright | `playwright-test-reviewer` | reviewer de testes Playwright; `e2e-testing` já cobre autoria E2E com Playwright |
 | Code Review | `requesting-code-review` + `receiving-code-review` (superpowers) + `frontend-code-review` (danielteles, meta-orquestrador) | cobre pedido, recebimento e revisão frontend orquestrada |
 
@@ -93,16 +99,14 @@ repetir a instalação — ver `installation/README.md`.
 
 ## 4. Pendências e riscos conhecidos
 
-1. **`vercel-labs/agent-skills` não declara LICENSE** no repositório.
-   As skills foram instaladas por serem publicamente distribuídas via
-   instalador oficial e passar nos security scans do `skills`
-   (Gen/Socket/Snyk: Safe/0 alerts/Low Risk). Recomenda-se confirmar
-   os termos com o dono do Vercel Labs ou substituir por equivalente
-   licenciado no futuro.
+1. ~~**`vercel-labs/agent-skills` não declara LICENSE**~~ **RESOLVIDO
+   na validação (2026-11-26):** skills removidas do lock e substituídas
+   por equivalentes CC-BY-4.0 (`react`, `styling-and-design-tokens`,
+   `accessibility`). Nenhuma skill sem licença permanece instalada.
 2. `danielteles/awesome-agent-skills` é **CC-BY-4.0** — exige
    atribuição (mantida nos arquivos SKILL.md originais e citada aqui).
 3. `OpenWorkai/skills` foi investigado: expõe apenas um catálogo
    (`openwork-skills`) sem licença própria — **não utilizado**.
-4. Substituições de Database Schema/Frontend Design/Playwright são de
-   *reviewer* (não de autoria) — mitigado pelas skills exclusivas do
-   projeto.
+4. Substituições de Database Schema/Playwright são de *reviewer* (não
+   de autoria) — mitigado pelas skills exclusivas do projeto. A
+   cobertura de autoria E2E vem de `e2e-testing` (CC-BY-4.0).

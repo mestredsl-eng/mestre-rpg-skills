@@ -26,5 +26,11 @@ Formato baseado em Keep a Changelog; versionamento semântico.
   commits registrados no inventário.
 - Substituições justificadas: Database Schema →
   `database-schema-reviewer`; Frontend Design →
-  `web-design-guidelines`; Playwright → `playwright-test-reviewer`.
-- Pendência: `vercel-labs/agent-skills` sem LICENSE declarada.
+  `styling-and-design-tokens` + `accessibility`; Playwright →
+  `playwright-test-reviewer`; React Best Practices → `react`
+  (danielteles, CC-BY-4.0).
+- `validation/` com exercício TDD (RED→GREEN) e systematic-debugging
+  aplicados a código de domínio real, sem tocar o projeto principal.
+- Resolução de licenciamento: skills do `vercel-labs/agent-skills`
+  (sem LICENSE) removidas e substituídas por equivalentes CC-BY-4.0.
+  Todas as 25 skills públicas têm licença MIT ou CC-BY-4.0.

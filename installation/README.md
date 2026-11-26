@@ -34,14 +34,12 @@ pacotes públicos; permissão de escrita no home do usuário.
 # worktrees, code review, verificação, escrita de skills)
 npx skills add obra/superpowers -g -a '*' -s '*' -y
 
-# React + design de interface
-npx skills add vercel-labs/agent-skills -g -a '*' \
-  -s vercel-react-best-practices -s web-design-guidelines -y
-
-# TypeScript, arquitetura, qualidade de teste, E2E
+# TypeScript, arquitetura, React, qualidade de teste, E2E,
+# design tokens e acessibilidade (tudo CC-BY-4.0)
 npx skills add danielteles/awesome-agent-skills -g -a '*' \
-  -s core-typescript -s architecture-and-design -s test-quality \
-  -s e2e-testing -s frontend-code-review -y
+  -s react -s core-typescript -s architecture-and-design -s test-quality \
+  -s e2e-testing -s frontend-code-review \
+  -s styling-and-design-tokens -s accessibility -y
 
 # Revisão de banco e Playwright
 npx skills add kvsankar/agent-reviewer-skills -g -a '*' \
@@ -106,9 +104,11 @@ commit desejado, ou `experimental_install` com lock fixado).
 | Ambiente | Como recebe skills |
 |---|---|
 | Devin (CLI/Desktop) | `~/.agents/skills` universal + links; projeto: `.devin/skills` |
-| GitHub Copilot | `~/.copilot/skills` |
-| Claude Code | `~/.claude/skills` |
-| Cursor/Codex/Amp/Cline etc. | links automáticos do instalador (`-a '*'`) |
+| Claude Code | `~/.claude/skills` (symlinks do instalador) |
+| Windsurf | `~/.codeium/windsurf/skills` (symlinks) |
+| GitHub Copilot | `~/.copilot/skills` — **não coberto pelo instalador**; usar junctions:
+  `powershell -Command "Get-ChildItem ~\.agents\skills -Directory | % { New-Item -ItemType Junction -Path ~\.copilot\skills\$($_.Name) -Target $_.FullName }"` (ver `validation/RELATORIO_VALIDACAO.md`) |
+| Cursor/Codex/Amp/Cline etc. | links automáticos do instalador (`-a '*'`) ou leitura do universal `~/.agents/skills` |
 
 Se um agente não for detectado, instale apontando-o explicitamente:
 `npx skills add <repo> -g -a <nome-do-agente> -s <skill>`.
