@@ -63,6 +63,13 @@ kvsankar/agent-reviewer-skills      a1ddfd4dbe0dfe1fd254bf8d9e89dd607815af96
 
 ## 2. Skills exclusivas (7) — `mestredsl-eng/mestre-rpg-skills`
 
+Repositório: **privado** `github.com/mestredsl-eng/mestre-rpg-skills`,
+branch `main`. Instaladas globalmente via
+`npx skills add mestredsl-eng/mestre-rpg-skills -g -a '*' -s '*'`
+no commit `429bd4afa6204c454106136c9f6bd47800dfbdc3` (2026-11-26) —
+destino `~/.agents/skills/mestre-rpg-*` com links para todos os
+agentes detectados.
+
 | Skill | Caminho | Conteúdo |
 |---|---|---|
 | `mestre-rpg-domain` | `skills/mestre-rpg-domain/SKILL.md` | Regras Caçadores & Caçados: biblioteca por campanha, D10, iniciativa, HP/Vitalidade, pontos/XP, defeitos/poderes, Sangue, ficha, economia, autoridade do Mestre |
