@@ -1,0 +1,90 @@
+---
+name: mestre-rpg-git-governance
+description: >-
+  Governança Git/GitHub do Mestre RPG: convenções de branches e commits,
+  PRs, worktrees e clones paralelos, verificação obrigatória do estado
+  real do GitHub antes de qualquer ordem dependente de branches/SHAs,
+  integração de trabalho paralelo e prevenção de conflitos. Use antes
+  de commitar, abrir PR, integrar branches ou executar tarefas que
+  assumam estado de repositório.
+license: MIT
+metadata:
+  author: mestredsl-eng
+  version: "1.0"
+---
+
+# Mestre RPG — Governança Git
+
+## REGRA OBRIGATÓRIA
+
+**Antes de dar qualquer ordem de execução que dependa do estado do
+GitHub, verificar o estado real**: `git fetch`, branches locais e
+remotas, SHAs, PRs abertos/mergeados, diffs, checks de CI e
+dependências entre PRs. Não confiar cegamente em relatórios antigos de
+agentes — revalidar sempre. Estado observado em 2026-11-26 pode estar
+desatualizado amanhã.
+
+## Convenções observadas no repositório
+
+- **Remote:** `origin = github.com/mestredsl-eng/mestreRPG`.
+- **Commits:** conventional commits em pt-BR com escopo e issue:
+  `feat(personagens): …`, `fix(internet): …`, `test(#205): …`,
+  `docs(changelog): …`, `chore/`, `ci/`, `audit/`.
+- **Branches:** `main` é a base. Prefixos frequentes:
+  `feat/issue-NNN-*`, `fix/*`, `test/issue-NNN-*`, `chore/*`, `ci/*`,
+  `docs/*`, `audit/*`, `backup/*`, `integration/*`, `release/*`,
+  `merge/*`, `sync-*`, `pr-NNN`.
+- **PRs:** merge commits (`Merge pull request #N from …`), corpo
+  referencia issues; trabalho frequentemente empilhado
+  (`*-on-*`, `rel363-merge`, branches de integração).
+- **Worktrees/clones paralelos:** o projeto usa MUITOS worktrees —
+  clones `mestre-NNN-*` em `~/OneDrive/Documentos/GitHub/` e
+  worktrees efêmeros em `%TEMP%` (`audit-*`, `wt-*`, `pr*`, `sim-*`,
+  `iNNN-*`). Ver `git worktree list` antes de assumir que um caminho
+  é "o" repositório.
+
+## Fluxo recomendado
+
+1. `git fetch origin --prune` e `git status` — nunca operar sobre
+   árvore suja sem entender o WIP (`_wip/`, `site/_wip`,
+   `servidor/_wip` existem e não são lixo).
+2. Crie branch própria a partir de `origin/main` atualizado
+   (`feat/issue-NNN-descricao`), ou use worktree isolado quando houver
+   trabalho paralelo de outros agentes.
+3. Commits pequenos e atômicos, mensagem no padrão do histórico.
+4. Push + PR para `main`; aguardar checks de CI
+   (`.github/workflows/ci.yml`, `ci-*.yml`, `assistente-dev.yml`).
+5. Nunca force-push em `main`/PRs alheios; `backup/*` branches
+   preservam estado pré-rebase — não apagar.
+
+## Trabalho paralelo entre agentes
+
+- Cada agente trabalha em **branch/worktree própria**; integração só
+  via PR mergeado.
+- Antes de integrar: verificar ancestralidade
+  (`git merge-base`, `git log origin/main..HEAD`), diffs nos mesmos
+  arquivos (`git diff --name-only`) e checks verdes.
+- PRs empilhadas são comuns: rebase/merge da base quando a dependência
+  mergear; registrar a cadeia no corpo do PR.
+- Não commitar artefatos de homologação (`_evidencias/` pode ser
+  evidência, mas logs `_*.log`, `nul`, dumps soltos já poluem o
+  working tree — seguir `.gitignore` e o padrão do repo).
+- `skills-lock.json`/skills: instalações de skills são locais ao
+  ambiente do agente — não misturar com branches de produto.
+
+## CI
+
+Workflows ativos: `ci.yml`, `ci-mestre-voice.yml`,
+`ci-preferencias-visual.yml`, `ci-progressao.yml`,
+`assistente-dev.yml` (build + relatório em PR/push/schedule).
+Node 24 no CI; `npm ci` + `npm run build` são o gate mínimo.
+
+## Checklist pré-PR
+
+- [ ] `git fetch` + branch baseada em `origin/main` recente
+- [ ] Escopo da issue respeitado (não "aproveitar" para refatorar)
+- [ ] `npm run build` verde; testes do domínio afetado executados
+- [ ] Banco: nenhuma migration destrutiva; `db:migrate` testado se
+      houver `servidor/migrations` novo
+- [ ] SHA do commit validado anotado no PR/relatório
+- [ ] Nenhum segredo/dado de `banco/`, `configuracao/`, `backups/`
