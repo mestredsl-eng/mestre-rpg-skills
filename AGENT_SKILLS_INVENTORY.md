@@ -1,41 +1,92 @@
-# Inventário de Skills — Mestre RPG
+# Inventário de Agent Skills — Mestre RPG
 
-Este inventário descreve as skills selecionadas para o projeto e o
-histórico de suas origens. Para as skills exclusivas, a versão vigente
-é a indicada no frontmatter do respectivo `SKILL.md`.
+Data da implantação: **2026-11-26**
+Instalador: `skills` CLI **v1.9.0** (`npx skills`)
+Escopo: **global** (`-g`), todos os agentes detectados (`-a '*'`)
+Destino canônico: `~/.agents/skills/<nome>` (+ symlinks por agente)
+Lock: `~/.agents/.skill-lock.json`
+
+## 1. Skills públicas instaladas (25)
 
 | # | Skill instalada | Cobre exigência | Repositório origem | Commit | Licença |
 |---|---|---|---|---|---|
-| 1 | `superpowers` | metodologia de desenvolvimento | `obra/superpowers` | registrado abaixo | MIT |
-| 2 | `systematic-debugging` | depuração sistemática | `obra/superpowers` | registrado abaixo | MIT |
-| 3 | `test-driven-development` | TDD | `obra/superpowers` | registrado abaixo | MIT |
-| 4 | `react` | práticas React | `danielteles/awesome-agent-skills` | registrado abaixo | CC-BY-4.0 |
-| 5 | `core-typescript` | TypeScript | `danielteles/awesome-agent-skills` | registrado abaixo | CC-BY-4.0 |
-| 6 | `architecture-and-design` | arquitetura | `danielteles/awesome-agent-skills` | registrado abaixo | CC-BY-4.0 |
-| 7 | `test-quality` | qualidade de testes | `danielteles/awesome-agent-skills` | registrado abaixo | CC-BY-4.0 |
-| 8 | `e2e-testing` | testes E2E | `danielteles/awesome-agent-skills` | registrado abaixo | CC-BY-4.0 |
-| 9 | `database-schema-reviewer` | revisão de schema | `kvsankar/agent-reviewer-skills` | registrado abaixo | MIT |
-| 10 | `styling-and-design-tokens` | frontend design/tokens | `danielteles/awesome-agent-skills` | registrado abaixo | CC-BY-4.0 |
-| 11 | `accessibility` | acessibilidade | `danielteles/awesome-agent-skills` | registrado abaixo | CC-BY-4.0 |
-| 12 | `playwright-test-reviewer` | revisão Playwright | `kvsankar/agent-reviewer-skills` | registrado abaixo | MIT |
+| 1 | `brainstorming` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
+| 2 | `diagnosing-superpowers` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
+| 3 | `dispatching-parallel-agents` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
+| 4 | `executing-plans` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
+| 5 | `finishing-a-development-branch` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
+| 6 | `receiving-code-review` | **Code Review** | obra/superpowers | `22f0b463e7a5` | MIT |
+| 7 | `requesting-code-review` | **Code Review** | obra/superpowers | `22f0b463e7a5` | MIT |
+| 8 | `subagent-driven-development` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
+| 9 | `systematic-debugging` | **Systematic Debugging** | obra/superpowers | `22f0b463e7a5` | MIT |
+| 10 | `test-driven-development` | **TDD** | obra/superpowers | `22f0b463e7a5` | MIT |
+| 11 | `using-git-worktrees` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
+| 12 | `using-superpowers` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
+| 13 | `verification-before-completion` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
+| 14 | `writing-plans` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
+| 15 | `writing-skills` | Superpowers | obra/superpowers | `22f0b463e7a5` | MIT |
+| 16 | `react` | **React Best Practices** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 17 | `styling-and-design-tokens` | **Frontend Design** *(substituição)* | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 18 | `accessibility` | **Frontend Design** *(substituição)* | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 19 | `architecture-and-design` | **Architecture and Design** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 20 | `core-typescript` | **Core TypeScript** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 21 | `e2e-testing` | **E2E Testing** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 22 | `frontend-code-review` | **Code Review** (meta) | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 23 | `test-quality` | **Test Quality** | danielteles/awesome-agent-skills | `2b817480020c` | CC-BY-4.0 |
+| 24 | `database-schema-reviewer` | **Database Schema** *(substituição)* | kvsankar/agent-reviewer-skills | `a1ddfd4dbe0d` | MIT |
+| 25 | `playwright-test-reviewer` | **Playwright** *(substituição)* | kvsankar/agent-reviewer-skills | `a1ddfd4dbe0d` | MIT |
 
-> As skills de origem sem licença declarada foram removidas da seleção.
-> O histórico de substituição está documentado em
-> `validation/RELATORIO_VALIDACAO.md`.
+> **Atualização 2026-11-26 (validação):** `vercel-react-best-practices`
+> e `web-design-guidelines` (vercel-labs/agent-skills, **sem LICENSE**)
+> foram **removidas** e substituídas por `react`,
+> `styling-and-design-tokens` e `accessibility` (CC-BY-4.0). Todas as
+> 25 skills públicas agora têm licença MIT ou CC-BY-4.0.
 
-## Skills exclusivas do projeto
+### Commits completos
+
+```
+obra/superpowers                    22f0b463e7a5e579904dd6211a520321035526f7
+danielteles/awesome-agent-skills    2b817480020ca1457f3c93b3509880f932a3cd01
+kvsankar/agent-reviewer-skills      a1ddfd4dbe0dfe1fd254bf8d9e89dd607815af96
+```
+
+### Mapeamento exigência → skill (com substituições justificadas)
+
+| Exigida | Instalada | Justificativa |
+|---|---|---|
+| Superpowers | 15 skills do pacote `obra/superpowers` | nome exato do repositório de origem indicado |
+| Systematic Debugging | `systematic-debugging` | nome exato dentro do pacote |
+| Test-Driven Development | `test-driven-development` | nome exato dentro do pacote |
+| React Best Practices | `react` | substituída por licença (CC-BY-4.0); cobre convenções React — a ênfase performance da Vercel não existe mais, registrado como trade-off |
+| Core TypeScript | `core-typescript` | nome exato |
+| Architecture and Design | `architecture-and-design` | nome exato |
+| Test Quality | `test-quality` | nome exato |
+| E2E Testing | `e2e-testing` | nome exato (cobre Playwright/Cypress) |
+| Database Schema | `database-schema-reviewer` | nenhum repo listado tem skill de *autoria* de schema; este é o reviewer de schema relacional mais próximo. Complementado pela skill exclusiva `mestre-rpg-database` |
+| Frontend Design | `styling-and-design-tokens` + `accessibility` | substituídas por licença (CC-BY-4.0); cobrem tokens/CSS e WCAG 2.2 — mais alinhadas ao projeto que a antiga `web-design-guidelines` sem licença |
+| Playwright | `playwright-test-reviewer` | reviewer de testes Playwright; `e2e-testing` já cobre autoria E2E com Playwright |
+| Code Review | `requesting-code-review` + `receiving-code-review` (superpowers) + `frontend-code-review` (danielteles, meta-orquestrador) | cobre pedido, recebimento e revisão frontend orquestrada |
+
+## 2. Skills exclusivas (7) — `mestredsl-eng/mestre-rpg-skills`
+
+Repositório: **privado** `github.com/mestredsl-eng/mestre-rpg-skills`,
+branch `main`. Instaladas globalmente via
+`npx skills add mestredsl-eng/mestre-rpg-skills -g -a '*' -s '*'`
+no commit `429bd4afa6204c454106136c9f6bd47800dfbdc3` (2026-11-26) —
+destino `~/.agents/skills/mestre-rpg-*` com links para todos os
+agentes detectados.
 
 | Skill | Caminho | Conteúdo |
 |---|---|---|
 | `mestre-rpg-domain` | `skills/mestre-rpg-domain/SKILL.md` | Regras Caçadores & Caçados: biblioteca por campanha, D10, iniciativa, HP/Vitalidade, pontos/XP, defeitos/poderes, Sangue, ficha, economia, autoridade do Mestre |
-| `mestre-rpg-architecture` | `skills/mestre-rpg-architecture/SKILL.md` | Monorepo real: camadas servidor/site, portas, stack, padrões fail-closed, chaves `__*`, migrations `0000–0061+` (confirmar última no código), Mundo Vivo |
+| `mestre-rpg-architecture` | `skills/mestre-rpg-architecture/SKILL.md` | Monorepo real: camadas servidor/site, portas, stack, fail-closed, chaves `__*`, migrations `0000–0061+` (confirmar última no código) e regra do Mundo Vivo |
 | `mestre-rpg-database` | `skills/mestre-rpg-database/SKILL.md` | SQLite+Drizzle, migrações, backup/restauração, integridade, proibições destrutivas |
-| `mestre-rpg-realtime` | `skills/mestre-rpg-realtime/SKILL.md` | Socket.IO: rooms, eventos mesa/Internet, rate limit, barreira de restauração, OOC×diegético e contrato Mundo Vivo |
+| `mestre-rpg-realtime` | `skills/mestre-rpg-realtime/SKILL.md` | Socket.IO: rooms, mesa/Internet, rate limit, barreira de restauração, OOC×diegético e contrato Mundo Vivo (com distinção de implementação pendente) |
 | `mestre-rpg-ui-ux` | `skills/mestre-rpg-ui-ux/SKILL.md` | Terror & Mistério, tokens, telas por papel, mobile, WCAG e modernização estrutural gradual |
 | `mestre-rpg-git-governance` | `skills/mestre-rpg-git-governance/SKILL.md` | Convenções de branch/commit/PR/worktree + verificação obrigatória do GitHub |
-| `mestre-rpg-quality-gates` | `skills/mestre-rpg-quality-gates/SKILL.md` | Escada Implementado→Entregue, comandos reais, evidências/SHA, gates de sistemas temporais e comparação visual |
+| `mestre-rpg-quality-gates` | `skills/mestre-rpg-quality-gates/SKILL.md` | Escada Implementado→Entregue, comandos reais, evidências/SHA, gates temporais e comparação visual A/B |
 
-## Agentes que receberam a instalação
+## 3. Agentes que receberam a instalação
 
 Instalação global com `-a '*'`: o instalador detectou e linkou para
 **todos os agentes suportados na máquina** (~55 destinos universais em
@@ -43,15 +94,21 @@ Instalação global com `-a '*'`: o instalador detectou e linkou para
 Cursor, Codex, Cline, Amp, Windsurf/Cascade e demais listados pelo
 `skills`). Ver `npx skills list -g` para a lista vigente.
 
-**Limite da evidência:** isto registra a instalação naquela máquina no
-momento do relatório original. Não prova que todos os agentes remotos,
-ambientes separados ou máquinas continuam atualizados após commits
-posteriores neste repositório. Atualizações precisam de evidência por
-ambiente.
+Observação: agentes que trabalham em **outros computadores** precisam
+repetir a instalação — ver `installation/README.md`. Um commit posterior
+na biblioteca não atualiza automaticamente cada ambiente; a instalação
+de uma versão nova deve ser comprovada separadamente por máquina/agente.
 
-## Histórico de origem e validação
+## 4. Pendências e riscos conhecidos
 
-Consulte `validation/RELATORIO_VALIDACAO.md` e os commits registrados
-na primeira implantação para os detalhes de origem, licença, validação
-TDD e instalação. Não interpretar esse histórico como prova de
-instalação atualizada em todos os ambientes.
+1. ~~**`vercel-labs/agent-skills` não declara LICENSE**~~ **RESOLVIDO
+   na validação (2026-11-26):** skills removidas do lock e substituídas
+   por equivalentes CC-BY-4.0 (`react`, `styling-and-design-tokens`,
+   `accessibility`). Nenhuma skill sem licença permanece instalada.
+2. `danielteles/awesome-agent-skills` é **CC-BY-4.0** — exige
+   atribuição (mantida nos arquivos SKILL.md originais e citada aqui).
+3. `OpenWorkai/skills` foi investigado: expõe apenas um catálogo
+   (`openwork-skills`) sem licença própria — **não utilizado**.
+4. Substituições de Database Schema/Playwright são de *reviewer* (não
+   de autoria) — mitigado pelas skills exclusivas do projeto. A
+   cobertura de autoria E2E vem de `e2e-testing` (CC-BY-4.0).
