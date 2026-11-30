@@ -66,6 +66,11 @@ npx skills add mestredsl-eng/mestre-rpg-skills -g -a '*' -s '*'
 Detalhes, escopo por projeto, atualização e troubleshooting:
 [`installation/README.md`](installation/README.md).
 
+**Importante:** um commit neste repositório atualiza a biblioteca de
+referência; ele não prova que cada agente ou máquina recebeu a nova
+versão. Registrar instalações/atualizações por ambiente somente quando
+houver evidência verificável naquele ambiente.
+
 ## Estrutura
 
 ```
@@ -88,5 +93,8 @@ mestre-rpg-skills/
   regras imaginárias. Ao mudar o projeto, atualize a skill afetada.
 - Toda skill precisa de `SKILL.md` com frontmatter `name` +
   `description` (gatilhos de uso).
+- Registrar separadamente decisão de produto, contrato proposto e
+  comportamento já implementado; não antecipar helper/feature ainda
+  não integrado.
 - Nenhum segredo, dado de campanha ou credencial neste repositório.
 - Veja `CONTRIBUTING.md`.
