@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Mestre RPG — Quality Gates
@@ -89,7 +89,7 @@ regressão ampla, consultar `_run-suites.sh` e `package.json`.
 4. **Banco:** migração nova → validar backup pré-migration e
    restauração; nunca declarar OK sem `db:migrate` limpo.
 5. **Mobile/a11y:** mudança visual → verificar viewport mobile e
-   contraste (skills `web-design-guidelines`, `e2e-testing`).
+   contraste (skills `accessibility`, `e2e-testing`).
 6. **Concorrência:** fluxos com saldo/estoque/convite/transferência →
    testes de corrida existentes como referência
    (`teste-autorizacao-concorrencia.mjs`, `teste-pontos-concorrencia.mjs`,
