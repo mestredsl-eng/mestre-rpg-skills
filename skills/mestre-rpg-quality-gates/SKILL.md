@@ -107,3 +107,25 @@ regressão ampla, consultar `_run-suites.sh` e `package.json`.
 - [ ] Banco íntegro; nenhuma perda de dados
 - [ ] Relatório final com: degrau alcançado, comandos rodados, SHA,
       pendências
+
+## Regras adicionais de prova e integração
+
+- O SHA é parte do resultado: toda execução de teste, homologação, revisão
+  e CI precisa ser associada ao SHA exato. Se o head mudar, repetir os gates
+  afetados; se a base mudar, validar a árvore composta do merge.
+- Diferenciar teste específico do PR, suíte de regressão e CI obrigatório.
+  Resultado verde em teste local não substitui CI; CI verde antigo não
+  aprova commit novo.
+- Homologação independente deve conter ao menos: caminho feliz, entrada
+  inválida, usuário sem permissão, dado ausente/limite, repetição/reconexão
+  e concorrência quando o domínio permitir corrida.
+- Para testes falhos, preservar o assert até provar que ele contradiz o
+  contrato. Classificar causa raiz com reprodução mínima; nunca remover
+  teste, reduzir cobertura ou inserir espera arbitrária como atalho.
+- Para interfaces, verificar desktop e mobile (incluindo 1366×768 e largura
+  móvel pertinente), overflow, foco/teclado, estados loading/erro/vazio e
+  conteúdo longo. Não "corrigir" overflow escondendo conteúdo necessário.
+- Para fluxos de campanha, validar isolamento entre campanhas e autorização
+  em cada leitura, mutação, emissão e reconexão.
+- A publicação/versão só pode ser anunciada após integração no branch alvo,
+  SHA confirmado, CI verde e artefatos de release atualizados quando exigidos.
