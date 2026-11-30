@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Mestre RPG — Arquitetura
@@ -38,7 +38,7 @@ mestre-rpg/                  (npm workspaces)
 │   │   │                    mesa.ts (chat/testes/turnos/VTT),
 │   │   │                    sangue.ts, internet.ts
 │   │   └── middleware/      auth.ts, error.ts, headers.ts
-│   ├── migrations/          SQL gerado pelo drizzle-kit (0000–0041+)
+│   ├── migrations/          SQL gerado pelo drizzle-kit (0000–0061+, confira a mais recente)
 │   └── testes/              testes unitários tsx --test
 └── site/                    @mestre-rpg/site — React 19 + Vite 6 + TS
     └── src/
@@ -116,6 +116,11 @@ Variáveis: `MESTRE_PORTA`, `MESTRE_BANCO`, `MESTRE_ARQUIVOS`,
 - **AsyncLocalStorage para operações de campanha** (`lib/io.ts`):
   leases cobrem leitura→validação→mutação→emissão; respeitar
   `barreiraRestauracaoAtiva` em todo caminho de mesa/socket.
+- **Mundo Vivo é contrato transversal:** simulação autônoma só pode
+  avançar quando campanha=`andamento`, existe sessão=`ativa` e o
+  processo está ligado. Qualquer condição falsa congela o mundo sem
+  catch-up. Não criar regras/relógios locais; verificar no código se
+  a fonte única já foi implementada antes de depender dela.
 
 ## Onde NÃO mexer sem necessidade
 
