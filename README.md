@@ -39,12 +39,14 @@ versão (commit) e destino. Resumo das 12 obrigatórias:
 | Skill | Escopo |
 |---|---|
 | `mestre-rpg-domain` | Regras reais de Caçadores & Caçados — biblioteca por campanha, D10, iniciativa, HP/Vitalidade, pontos/XP, defeitos/poderes, Sangue, ficha, economia |
-| `mestre-rpg-architecture` | Monorepo real: servidor (Express+Socket.IO+Drizzle+SQLite) e site (React+Vite), camadas, limites e regra transversal do Mundo Vivo |
+| `mestre-rpg-architecture` | Monorepo real: servidor (Express+Socket.IO+Drizzle+SQLite) e site (React+Vite), camadas e limites |
 | `mestre-rpg-database` | SQLite+Drizzle, migrações, backup/restauração, integridade |
-| `mestre-rpg-realtime` | Socket.IO: rooms, mesa/Internet, rate limit, barreira de restauração e ciclo de vida do Mundo Vivo |
-| `mestre-rpg-ui-ux` | Identidade Terror & Mistério, telas por papel, mobile e acessibilidade |
+| `mestre-rpg-realtime` | Socket.IO: rooms, eventos da mesa e Internet diegética, rate limit, barreira de restauração |
+| `mestre-rpg-ui-ux` | Identidade Terror & Mistério, telas por papel, mobile, acessibilidade |
 | `mestre-rpg-git-governance` | Branches, PRs, worktrees, verificação obrigatória do estado GitHub |
-| `mestre-rpg-quality-gates` | Escada Implementado→Entregue, build/testes, evidências/SHA, gates temporais e comparação visual |
+| `mestre-rpg-agent-workflow` | Papéis PAI/FILHO/INTERMEDIÁRIO, gerentes, contratos de tarefa e integração por SHA |
+| `mestre-rpg-quality-gates` | Escada Implementado→Entregue, comandos de verificação, evidências |
+
 
 ## Instalação rápida
 
@@ -78,7 +80,7 @@ mestre-rpg-skills/
 ├── CHANGELOG.md
 ├── AGENT_SKILLS_INVENTORY.md     # inventário completo com versões
 ├── LICENSE                      # MIT
-├── skills/                      # as 7 skills exclusivas
+├── skills/                      # as 8 skills exclusivas
 │   └── mestre-rpg-*/SKILL.md
 ├── references/                  # fontes de conhecimento do projeto
 ├── templates/                   # modelos úteis aos agentes
