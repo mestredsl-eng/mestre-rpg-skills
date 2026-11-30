@@ -80,7 +80,7 @@ mestre-rpg-skills/
 ├── CHANGELOG.md
 ├── AGENT_SKILLS_INVENTORY.md     # inventário completo com versões
 ├── LICENSE                      # MIT
-├── skills/                      # as 7 skills exclusivas
+├── skills/                      # as 8 skills exclusivas
 │   └── mestre-rpg-*/SKILL.md
 ├── references/                  # fontes de conhecimento do projeto
 ├── templates/                   # modelos úteis aos agentes
