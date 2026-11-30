@@ -87,10 +87,6 @@ agentes detectados.
 | `mestre-rpg-agent-workflow` | `skills/mestre-rpg-agent-workflow/SKILL.md` | Papéis dos agentes, contratos de tarefa, paralelismo, handoffs e gates de integração |
 | `mestre-rpg-quality-gates` | `skills/mestre-rpg-quality-gates/SKILL.md` | Escada Implementado→Entregue, comandos reais, evidências e SHA |
 
-### Skill exclusiva adicional (8)
-
-
-| `mestre-rpg-agent-workflow` | `skills/mestre-rpg-agent-workflow/SKILL.md` | Papéis dos agentes, contratos de tarefa, paralelismo, handoffs e gates de integração |
 
 ## 3. Agentes que receberam a instalação
 
