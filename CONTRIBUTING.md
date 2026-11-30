@@ -46,8 +46,9 @@ metadata:
 1. Crie branch `docs/skill-<nome>` a partir de `main`.
 2. Edite a skill afetada; atualize `CHANGELOG.md` (seção
    `Unreleased`) e `AGENT_SKILLS_INVENTORY.md` se o inventário mudar.
-3. Valide: `npx skills add ./mestre-rpg-skills -l` lista as skills;
-   abra o `SKILL.md` e confira frontmatter.
+3. Valide com `node scripts/validate-skills.mjs` (frontmatter,
+   nomes únicos, licenças, versões e inventário); depois confira a
+   instalação local com `npx skills add ./mestre-rpg-skills -l`.
 4. PR para `main`; mantenedores revisam contra o código real.
 
 ## Atualizando após mudança no mestre-rpg
