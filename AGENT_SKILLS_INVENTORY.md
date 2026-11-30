@@ -67,7 +67,7 @@ kvsankar/agent-reviewer-skills      a1ddfd4dbe0dfe1fd254bf8d9e89dd607815af96
 | Playwright | `playwright-test-reviewer` | reviewer de testes Playwright; `e2e-testing` já cobre autoria E2E com Playwright |
 | Code Review | `requesting-code-review` + `receiving-code-review` (superpowers) + `frontend-code-review` (danielteles, meta-orquestrador) | cobre pedido, recebimento e revisão frontend orquestrada |
 
-## 2. Skills exclusivas (7) — `mestredsl-eng/mestre-rpg-skills`
+## 2. Skills exclusivas (8) — `mestredsl-eng/mestre-rpg-skills`
 
 Repositório: **privado** `github.com/mestredsl-eng/mestre-rpg-skills`,
 branch `main`. Instaladas globalmente via
@@ -84,6 +84,7 @@ agentes detectados.
 | `mestre-rpg-realtime` | `skills/mestre-rpg-realtime/SKILL.md` | Socket.IO: rooms, eventos mesa/Internet, rate limit, barreira de restauração, OOC×diegético |
 | `mestre-rpg-ui-ux` | `skills/mestre-rpg-ui-ux/SKILL.md` | Terror & Mistério, tokens, telas por papel, mobile, WCAG |
 | `mestre-rpg-git-governance` | `skills/mestre-rpg-git-governance/SKILL.md` | Convenções de branch/commit/PR/worktree + verificação obrigatória do GitHub |
+| `mestre-rpg-agent-workflow` | `skills/mestre-rpg-agent-workflow/SKILL.md` | Papéis dos agentes, contratos de tarefa, paralelismo, handoffs e gates de integração |
 | `mestre-rpg-quality-gates` | `skills/mestre-rpg-quality-gates/SKILL.md` | Escada Implementado→Entregue, comandos reais, evidências e SHA |
 
 ### Skill exclusiva adicional (8)
