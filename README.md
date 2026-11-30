@@ -39,12 +39,12 @@ versão (commit) e destino. Resumo das 12 obrigatórias:
 | Skill | Escopo |
 |---|---|
 | `mestre-rpg-domain` | Regras reais de Caçadores & Caçados — biblioteca por campanha, D10, iniciativa, HP/Vitalidade, pontos/XP, defeitos/poderes, Sangue, ficha, economia |
-| `mestre-rpg-architecture` | Monorepo real: servidor (Express+Socket.IO+Drizzle+SQLite) e site (React+Vite), camadas e limites |
+| `mestre-rpg-architecture` | Monorepo real: servidor (Express+Socket.IO+Drizzle+SQLite) e site (React+Vite), camadas, limites e regra transversal do Mundo Vivo |
 | `mestre-rpg-database` | SQLite+Drizzle, migrações, backup/restauração, integridade |
-| `mestre-rpg-realtime` | Socket.IO: rooms, eventos da mesa e Internet diegética, rate limit, barreira de restauração |
-| `mestre-rpg-ui-ux` | Identidade Terror & Mistério, telas por papel, mobile, acessibilidade |
+| `mestre-rpg-realtime` | Socket.IO: rooms, mesa/Internet, rate limit, barreira de restauração e ciclo de vida do Mundo Vivo |
+| `mestre-rpg-ui-ux` | Identidade Terror & Mistério, telas por papel, mobile, acessibilidade e modernização progressiva |
 | `mestre-rpg-git-governance` | Branches, PRs, worktrees, verificação obrigatória do estado GitHub |
-| `mestre-rpg-quality-gates` | Escada Implementado→Entregue, comandos de verificação, evidências |
+| `mestre-rpg-quality-gates` | Escada Implementado→Entregue, build/testes, evidências/SHA, gates temporais e comparação visual |
 
 ## Instalação rápida
 
@@ -63,6 +63,11 @@ npx skills add mestredsl-eng/mestre-rpg-skills -g -a '*' -s '*'
 
 Detalhes, escopo por projeto, atualização e troubleshooting:
 [`installation/README.md`](installation/README.md).
+
+**Importante:** um commit neste repositório atualiza a biblioteca de
+referência; ele não prova que cada agente ou máquina recebeu a nova
+versão. Registrar instalações/atualizações por ambiente somente quando
+houver evidência verificável naquele ambiente.
 
 ## Estrutura
 
@@ -86,5 +91,8 @@ mestre-rpg-skills/
   regras imaginárias. Ao mudar o projeto, atualize a skill afetada.
 - Toda skill precisa de `SKILL.md` com frontmatter `name` +
   `description` (gatilhos de uso).
+- Registrar separadamente decisão de produto, contrato proposto e
+  comportamento já implementado; não antecipar helper/feature ainda
+  não integrado.
 - Nenhum segredo, dado de campanha ou credencial neste repositório.
 - Veja `CONTRIBUTING.md`.
