@@ -24,9 +24,9 @@ Formato baseado em Keep a Changelog; versionamento semântico.
 ### Notes
 
 - Esta atualização documenta decisões e evidências de 30/11/2026.
-  O contrato do relógio lógico e da semântica de `data_alvo` permanece
-  pendente de adjudicação; a documentação não afirma que o código
-  principal já implementou `mundoVivoAtivo`.
+  A proposta TG de tratar `data_alvo` como prazo de relógio real ainda
+  aguarda ratificação do Dono; até lá não há autorização para catch-up.
+  A documentação não afirma que `mundoVivoAtivo` já foi implementado.
 
 ## [1.0.0] — 2026-11-26
 
