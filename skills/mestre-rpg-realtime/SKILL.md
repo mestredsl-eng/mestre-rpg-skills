@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Mestre RPG — Tempo Real (Socket.IO)
@@ -92,9 +92,12 @@ Sangue (HMAC v2, ver `teste-sangue-*`).
 
 ## Dados D10 na mesa
 
-- `mesa:teste:rolar`/`mesa:rolar` usam `avaliarD10`/`classificarD10`
-  (interno 1–10; face 10→"0" crítico). `LADOS_VALIDOS = {4,6,8,10,20}`
-  para dados físicos; iniciativa usa d20 via `calcularIniciativa`.
+- Eventos de teste devem respeitar a resolução D10 canônica descrita em
+  `mestre-rpg-domain`: quatro categorias e cancelamentos por quantidade.
+  Não inferir a regra final de uma face natural nem recalcular o resultado
+  no cliente.
+- Dados físicos e iniciativa são fluxos distintos; confirmar lados,
+  funções e contratos no código do SHA atual antes de alterar ou documentar.
 - Vitalidade pode remover dados da rolagem (`penalidadeDados`) —
   aplicado no servidor, nunca no cliente.
 
