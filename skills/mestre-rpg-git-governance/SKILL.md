@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Mestre RPG — Governança Git
@@ -88,3 +88,22 @@ Node 24 no CI; `npm ci` + `npm run build` são o gate mínimo.
       houver `servidor/migrations` novo
 - [ ] SHA do commit validado anotado no PR/relatório
 - [ ] Nenhum segredo/dado de `banco/`, `configuracao/`, `backups/`
+
+
+## Regras de integração e autonomia (decisão do dono)
+
+- Não fazer force-push nem rebase de branches de trabalho. Preservar
+  histórico; atualizar branches dependentes por merge explícito quando
+  necessário, e validar a árvore resultante.
+- PR pronto significa: diff revisado, testes independentes concluídos,
+  revisões obrigatórias aprovadas e checks requeridos verdes no SHA exato.
+  Com todos esses critérios satisfeitos, fazer merge imediatamente sem
+  pedir uma segunda autorização.
+- Pausar somente diante de falha real, conflito, risco de perda/corrupção
+  de dados, mudança de produto ou decisão que pertença ao dono.
+- Enquanto CI executa, distribuir trabalho independente e seguro. Não
+  deixar agentes parados nem criar trabalho duplicado só para ocupar
+  capacidade.
+- Não aceitar relatório de CI/revisão/teste de SHA anterior como evidência
+  do head atual. Se head ou base mudar, validar novamente o commit e a
+  composição que será integrada.
