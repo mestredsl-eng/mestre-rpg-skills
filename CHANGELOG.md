@@ -18,8 +18,12 @@ Formato baseado em Keep a Changelog; versionamento semântico.
   pode cair para zero por configuração ausente.
 - `mestre-rpg-git-governance` remove a referência legada que sugeria
   branches pré-rebase e torna a proibição de rebase inequívoca.
+- `mestre-rpg-database` atualiza o inventário para as 73 tabelas e as
+  migrations até 0061 observadas na base consultada.
 - `AGENT_SKILLS_INVENTORY.md` distingue as oito skills na proposta da
   instalação global anterior, que comprovadamente continha sete.
+- Adiciona `scripts/validate-skills.mjs` e workflow GitHub Actions para
+  validar metadados, licenças, versões e cobertura do inventário em PRs.
 - `mestre-rpg-domain`: remove instrução D10 conflitante e explicita
   decisões canônicas de Caçadores & Caçados, Sangue/Poder, Mundo Vivo e
   separação entre morte mecânica e registro civil.
