@@ -11,7 +11,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Mestre RPG — Domínio (Caçadores & Caçados)
@@ -48,18 +48,24 @@ autoridade — o cliente nunca decide regra.
 | Pontos de Sangue | `servidor/src/lib/sangue.ts`, `sangue-acoes.ts` |
 | Régua de distância (VTT) | `servidor/src/lib/regua.ts` |
 
-## Dados D10 (Issue #147 — convenção oficial)
+## Dados D10 — regra de resolução canônica
 
-- Sorteio interno produz **1–10**; a face exibida separa valor interno
-  de apresentação.
-- Interno **10 → face "0" → ACERTO CRÍTICO** (sempre sucesso, soma 10).
-- Interno **1 → ERRO CRÍTICO** (sempre falha, mesmo com mínimo = 1).
-- Internos 2–9 → sucesso quando `valor >= mínimo da campanha`.
-- Mínimo configurável em `configRegras.dados.d10SucessoMinimo`
-  (padrão `6`, faixa válida 2–10).
-- `avaliarD10(resultados, minimo)` retorna avaliação por dado, contagem
-  de sucessos/falhas. Use `facesExibidasD10`/`resumoFacesD10` para o
-  chat — nunca exponha o valor interno 10 como "10" na UI.
+- A rolagem usa os resultados definidos pela regra da campanha. Não
+  presumir que face natural 1/10 determina, por si só, erro crítico ou
+  acerto crítico: não importar essa convenção de outro sistema.
+- Categorias de resultado: **erro crítico, erro, acerto e acerto crítico**.
+- Cancelamentos: 1 erro crítico cancela 1 acerto; 1 acerto crítico
+  cancela 1 erro; 1 erro cancela 1 acerto.
+- Críticos não cancelam outros críticos. Não cancelar erro crítico com
+  acerto crítico, nem acerto crítico com erro crítico.
+- Determinar o resultado pelo conjunto de resultados restantes após
+  aplicar os cancelamentos, respeitando as quantidades. Testar pares,
+  múltiplos cancelamentos, empates e resultados líquidos.
+- Se o código atual, testes antigos ou documentação técnica divergirem
+  desta regra confirmada pelo dono, registrar a divergência e corrigir a
+  implementação/testes sem enfraquecer a regra de produto.
+- Consultar o motor e a apresentação no SHA atual antes de documentar
+  nomes de funções, faces exibidas ou detalhes internos de implementação.
 
 ## Iniciativa
 
