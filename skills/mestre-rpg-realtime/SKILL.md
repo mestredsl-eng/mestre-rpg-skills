@@ -144,27 +144,36 @@ A liquidação de patrocínios `data_alvo` atualmente compara com
 podem movimentar saldo/ledger. `campaign_timeline.tempo_mundo` não é
 um relógio lógico utilizável: pode ser `NULL` (“sem relógio hoje”).
 
-**Proposta TG ainda não ratificada pelo Dono:** tratar `data_alvo` como
-obrigação de relógio real que amadurece durante o congelamento e liquida
-no primeiro momento elegível. Isso é uma exceção de produto ao congelamento
-econômico, não mero detalhe técnico. O veredito original inclui economia/
-ledger e proíbe catch-up; portanto, não adotar essa exceção por inferência.
+**Decisão final do Dono (30/11/2026): tudo congela com o Mundo Vivo.**
+A proposta TG de manter `data_alvo` correndo no relógio real foi
+rejeitada. O prazo de patrocínio consome tempo somente enquanto o Mundo
+Vivo está ativo. Durante preparação, pausa, ausência de sessão ativa,
+servidor desligado ou estado terminal, não há avanço de prazo, pagamento
+automático, mutação de ledger nem catch-up na retomada.
 
-Até ratificação explícita do Dono:
+Implementação obrigatória:
 
-- não executar liquidação automática de `data_alvo` durante freeze nem
-  disparar liquidações retroativas na retomada;
-- não considerar relógio real do servidor como tempo do mundo;
-- não criar relógios locais por módulo;
-- não resolver o problema apenas adicionando um gate ao `setInterval`;
-- não permitir que GET de lista/detalhe movimente saldo ou ledger;
-- manter qualquer mutação financeira atômica, autorizada e idempotente;
-- preservar o estado/semântica dos acordos já aceitos, sem liquidação
-  automática até que a consequência do downtime seja decidida.
+- um relógio lógico único, persistido por campanha, que avança somente
+  quando campanha=`andamento`, existe ao menos uma sessão=`ativa` e
+  o processo do servidor está ligado;
+- converter `data_alvo` para a base lógica com migração dos acordos
+  existentes, preservando tempo restante e tratando explicitamente
+  prazos já vencidos na data de corte;
+- até relógio e migração estarem implementados/testados, suspender a
+  liquidação automática de `data_alvo`; nunca liquidar usando
+  `new Date()` durante o freeze nem no primeiro instante da retomada;
+- fazer a liquidação verificar o relógio lógico e o estado elegível no
+  ponto financeiro atômico;
+- remover efeitos colaterais financeiros de GET: lista/detalhe são
+  leituras puras;
+- não criar relógios locais por módulo nem resolver isso apenas com
+  um gate no `setInterval`;
+- preservar atomicidade, autorização, idempotência e restore dos dados.
 
-A aceitação explícita de um acordo `imediato` é uma ação bilateral de
-usuários, não tick autônomo; mantenha essa distinção, sujeita às regras
-normais de autorização e mutação da campanha.
+A aceitação bilateral explícita de um acordo `imediato` é ação de
+usuário, não tick autônomo, mas ainda obedece às regras normais de
+elegibilidade e mutação da campanha; não contorna campanha pausada,
+concluída ou arquivada.
 
 ## Dados D10 na mesa
 
