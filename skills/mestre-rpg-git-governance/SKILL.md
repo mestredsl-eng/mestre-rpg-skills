@@ -64,8 +64,10 @@ desatualizado amanhã.
 - Antes de integrar: verificar ancestralidade
   (`git merge-base`, `git log origin/main..HEAD`), diffs nos mesmos
   arquivos (`git diff --name-only`) e checks verdes.
-- PRs empilhadas são comuns: rebase/merge da base quando a dependência
-  mergear; registrar a cadeia no corpo do PR.
+- PRs empilhadas são comuns: quando a dependência mergear, fazer merge
+  explícito de `origin/main` atualizado na branch dependente; registrar
+  a cadeia no corpo do PR e repetir os gates sobre a árvore composta.
+  Não usar rebase para sincronizar branches de trabalho.
 - Não commitar artefatos de homologação (`_evidencias/` pode ser
   evidência, mas logs `_*.log`, `nul`, dumps soltos já poluem o
   working tree — seguir `.gitignore` e o padrão do repo).
