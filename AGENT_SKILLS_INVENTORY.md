@@ -82,7 +82,7 @@ agentes detectados.
 | `mestre-rpg-architecture` | `skills/mestre-rpg-architecture/SKILL.md` | Monorepo real: camadas servidor/site, portas, stack, fail-closed, chaves `__*`, migrations `0000–0061+` (confirmar última no código) e regra do Mundo Vivo |
 | `mestre-rpg-database` | `skills/mestre-rpg-database/SKILL.md` | SQLite+Drizzle, migrações, backup/restauração, integridade, proibições destrutivas |
 | `mestre-rpg-realtime` | `skills/mestre-rpg-realtime/SKILL.md` | Socket.IO: rooms, mesa/Internet, rate limit, barreira de restauração, OOC×diegético e contrato Mundo Vivo (com distinção de implementação pendente) |
-| `mestre-rpg-ui-ux` | `skills/mestre-rpg-ui-ux/SKILL.md` | Terror & Mistério, tokens, telas por papel, mobile, WCAG e modernização estrutural gradual |
+| `mestre-rpg-ui-ux` | `skills/mestre-rpg-ui-ux/SKILL.md` | Terror & Mistério, tokens, telas por papel, mobile, WCAG |
 | `mestre-rpg-git-governance` | `skills/mestre-rpg-git-governance/SKILL.md` | Convenções de branch/commit/PR/worktree + verificação obrigatória do GitHub |
 | `mestre-rpg-quality-gates` | `skills/mestre-rpg-quality-gates/SKILL.md` | Escada Implementado→Entregue, comandos reais, evidências/SHA, gates temporais e comparação visual A/B |
 
