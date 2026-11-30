@@ -46,6 +46,13 @@ versão (commit) e destino. Resumo das 12 obrigatórias:
 | `mestre-rpg-git-governance` | Branches, PRs, worktrees, verificação obrigatória do estado GitHub |
 | `mestre-rpg-quality-gates` | Escada Implementado→Entregue, comandos de verificação, evidências |
 
+
+### Skill operacional dos agentes
+
+| Skill | Escopo |
+|---|---|
+| `mestre-rpg-agent-workflow` | Papéis PAI/FILHO/INTERMEDIÁRIO, gerentes, distribuição, dependências, evidências, revisão independente e integração por SHA |
+
 ## Instalação rápida
 
 Pré-requisito: Node.js ≥ 20 e `npx` (o pacote `skills` é baixado sob
