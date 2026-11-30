@@ -10,25 +10,42 @@ Formato baseado em Keep a Changelog; versionamento semântico.
   handoffs, evidência e regra de integração dos agentes.
 
 ### Changed
-- `mestre-rpg-domain`: explicita precedência das decisões canônicas do
-  dono, resolução D10 por cancelamento, Sangue/Poder, Mundo Vivo e
+- `mestre-rpg-domain`: remove instrução D10 conflitante e explicita
+  decisões canônicas de Caçadores & Caçados, Sangue/Poder, Mundo Vivo e
   separação entre morte mecânica e registro civil.
 - `mestre-rpg-quality-gates`: exige prova vinculada ao SHA exato,
   homologação independente, classificação de falhas e validação da
   composição após mudança de base.
-- Inventário e README passam a listar a oitava skill exclusiva.
+- `mestre-rpg-git-governance` e `mestre-rpg-realtime`: alinham
+  integração e resolução de testes às regras confirmadas do projeto.
+- README e inventário passam a listar oito skills exclusivas.
 
 ## [1.0.0] — 2026-11-26
 
 ### Added
+
 - Estrutura inicial do repositório de skills do Mestre RPG.
 - 7 skills exclusivas: `mestre-rpg-domain`, `mestre-rpg-architecture`,
   `mestre-rpg-database`, `mestre-rpg-realtime`, `mestre-rpg-ui-ux`,
   `mestre-rpg-git-governance`, `mestre-rpg-quality-gates`.
-- `AGENT_SKILLS_INVENTORY.md` com inventário das skills públicas,
-  origens, commits, licenças e mapeamento das exigências.
-- Guias de instalação, contribuição e validação.
+- `AGENT_SKILLS_INVENTORY.md` com inventário completo das 24 skills
+  públicas instaladas (origem, commit, licença, mapeamento das 12
+  exigências).
+- `installation/README.md` com instalação/atualização para todos os
+  agentes.
+- `CONTRIBUTING.md`, `LICENSE` (MIT), `references/`, `templates/`.
 
-### Notes
-- Skills públicas instaladas via `skills` CLI; commits registrados no inventário.
-- Substituições de skills sem licença por equivalentes MIT/CC-BY-4.0.
+### Notas
+
+- Skills públicas instaladas via `skills` CLI v1.9.0, escopo global,
+  commits registrados no inventário.
+- Substituições justificadas: Database Schema →
+  `database-schema-reviewer`; Frontend Design →
+  `styling-and-design-tokens` + `accessibility`; Playwright →
+  `playwright-test-reviewer`; React Best Practices → `react`
+  (danielteles, CC-BY-4.0).
+- `validation/` com exercício TDD (RED→GREEN) e systematic-debugging
+  aplicados a código de domínio real, sem tocar o projeto principal.
+- Resolução de licenciamento: skills do `vercel-labs/agent-skills`
+  (sem LICENSE) removidas e substituídas por equivalentes CC-BY-4.0.
+  Todas as 25 skills públicas têm licença MIT ou CC-BY-4.0.
