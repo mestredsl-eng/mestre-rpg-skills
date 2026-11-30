@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.0"
+  version: "1.2"
 ---
 
 # Mestre RPG — Governança Git
@@ -54,8 +54,12 @@ desatualizado amanhã.
 3. Commits pequenos e atômicos, mensagem no padrão do histórico.
 4. Push + PR para `main`; aguardar checks de CI
    (`.github/workflows/ci.yml`, `ci-*.yml`, `assistente-dev.yml`).
-5. Nunca force-push em `main`/PRs alheios; `backup/*` branches
-   preservam estado pré-rebase — não apagar.
+5. **Nunca force-push nem rebaseie branches de trabalho.** Não
+   reescreva histórico de `main` ou de branches de outros agentes.
+   Atualize branch dependente por merge explícito de `origin/main`
+   e valide novamente a árvore composta. Branches `backup/*` são
+   snapshots de segurança, não autorização para rebase; não as apague
+   enquanto forem referenciadas por uma operação em andamento.
 
 ## Trabalho paralelo entre agentes
 
@@ -64,8 +68,10 @@ desatualizado amanhã.
 - Antes de integrar: verificar ancestralidade
   (`git merge-base`, `git log origin/main..HEAD`), diffs nos mesmos
   arquivos (`git diff --name-only`) e checks verdes.
-- PRs empilhadas são comuns: rebase/merge da base quando a dependência
-  mergear; registrar a cadeia no corpo do PR.
+- PRs empilhadas são comuns: quando a dependência mergear, fazer merge
+  explícito de `origin/main` atualizado na branch dependente; registrar
+  a cadeia no corpo do PR e repetir os gates sobre a árvore composta.
+  Não usar rebase para sincronizar branches de trabalho.
 - Não commitar artefatos de homologação (`_evidencias/` pode ser
   evidência, mas logs `_*.log`, `nul`, dumps soltos já poluem o
   working tree — seguir `.gitignore` e o padrão do repo).
@@ -88,3 +94,22 @@ Node 24 no CI; `npm ci` + `npm run build` são o gate mínimo.
       houver `servidor/migrations` novo
 - [ ] SHA do commit validado anotado no PR/relatório
 - [ ] Nenhum segredo/dado de `banco/`, `configuracao/`, `backups/`
+
+
+## Regras de integração e autonomia (decisão do dono)
+
+- Não fazer force-push nem rebase de branches de trabalho. Preservar
+  histórico; atualizar branches dependentes por merge explícito quando
+  necessário, e validar a árvore resultante.
+- PR pronto significa: diff revisado, testes independentes concluídos,
+  revisões obrigatórias aprovadas e checks requeridos verdes no SHA exato.
+  Com todos esses critérios satisfeitos, fazer merge imediatamente sem
+  pedir uma segunda autorização.
+- Pausar somente diante de falha real, conflito, risco de perda/corrupção
+  de dados, mudança de produto ou decisão que pertença ao dono.
+- Enquanto CI executa, distribuir trabalho independente e seguro. Não
+  deixar agentes parados nem criar trabalho duplicado só para ocupar
+  capacidade.
+- Não aceitar relatório de CI/revisão/teste de SHA anterior como evidência
+  do head atual. Se head ou base mudar, validar novamente o commit e a
+  composição que será integrada.

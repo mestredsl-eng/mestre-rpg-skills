@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Mestre RPG — Banco de Dados
@@ -19,8 +19,9 @@ metadata:
 
 - **SQLite local** em `banco/mestre-rpg.db` (WAL: `.db-shm`, `.db-wal`),
   driver **better-sqlite3 12.9** (síncrono) + **drizzle-orm 0.45**.
-- Fonte única do schema: `servidor/src/db/schema.ts` (~911 linhas,
-  `sqliteTable`). Nunca editar o `.db` à mão.
+- Fonte única do schema: `servidor/src/db/schema.ts` (`sqliteTable`).
+  Conferir o arquivo no SHA atual; contagem de linhas e nomes de tabelas
+  envelhecem. Nunca editar o `.db` à mão.
 - Migrações: `servidor/migrations/NNNN_*.sql` + `meta/`, geradas por
   `drizzle-kit` e aplicadas por `servidor/src/db/migrate.ts`.
 - `characters.data` é JSON livre: a ficha e os estados reservados
@@ -30,18 +31,22 @@ metadata:
 
 ## Principais tabelas (schema.ts)
 
+A lista abaixo reflete a base consultada nesta revisão. O schema é a
+autoridade: ao atualizar esta skill, comparar novamente com
+`servidor/src/db/schema.ts` e incluir tabelas novas.
+
 | Domínio | Tabelas |
 |---|---|
 | Contas/auth | `users`, `admin_principal`, `auth_sessions` |
-| Campanhas | `campaigns`, `memberships`, `invitations`, `sessions` |
-| Fichas | `sheet_templates`, `sheet_versions`, `characters`, `character_fields`, `character_transfers` |
-| Regras | `rule_sets`, `rule_definitions`, `rule_books`, `rule_book_items`, `rule_book_backups`, `campaign_rule_books` |
-| Mesa | `turns`, `chat_messages`, `rolls`, `tests`, `notes`, `note_attachments`, `snapshots` |
-| Patrimônio/economia | `inventory_entries`, `equipment_entries`, `item_templates`, `financial_accounts`, `money_transactions`, `operacao_estornos`, `vehicles`, `shops`, `shop_managers`, `shop_offers`, `shop_orders`, `xp_lotes` |
-| Arquivos | `folders`, `files` |
+| Campanhas e fichas | `campaigns`, `memberships`, `invitations`, `sheet_templates`, `sheet_versions`, `characters`, `character_fields`, `character_transfers` |
+| Regras e progressão | `rule_sets`, `rule_definitions`, `rule_books`, `rule_book_items`, `rule_book_backups`, `campaign_rule_books`, `xp_lotes`, `xp_estornos` |
+| Mesa e histórico | `sessions`, `turns`, `chat_messages`, `rolls`, `tests`, `notes`, `note_attachments`, `snapshots` |
+| Patrimônio/economia | `inventory_entries`, `equipment_entries`, `item_templates`, `financial_accounts`, `vehicles`, `money_transactions`, `operacao_estornos`, `shops`, `shop_managers`, `shop_offers`, `shop_orders` |
 | Guildas | `guilds`, `guild_members`, `guild_invites` |
-| Internet diegética | `internet_accounts`, `internet_contacts`, `internet_conversations`, `internet_participantes`, `internet_messages` |
-| Operação | `backups`, `audit_logs`, `server_settings`, `novidades`, `novidade_leituras` |
+| Internet diegética e pública | `internet_accounts`, `internet_contacts`, `internet_conversations`, `internet_participantes`, `internet_messages`, `internet_sites`, `internet_pages`, `internet_publicacoes`, `internet_publicacao_fontes`, `npc_pautas`, `internet_denuncias`, `internet_perfis`, `internet_patrocinios`, `internet_ao_vivo`, `internet_seguidores` |
+| Território e instituições | `territories`, `civil_records`, `public_organs`, `org_members`, `civil_registry_events` |
+| Mundo Vivo e NPCs | `npc_lotes`, `npc_lote_itens`, `campaign_timeline`, `npc_memoria`, `trilha_controle` |
+| Arquivos e operação | `folders`, `files`, `backups`, `server_settings`, `audit_logs`, `novidades`, `novidade_leituras` |
 
 Índices/únicos via `index()`/`uniqueIndex()` do drizzle — conferir no
 schema antes de assumir cardinalidade.
@@ -55,12 +60,15 @@ npm run db:migrate  -w servidor   # aplica pendentes (idempotente)
 
 Regras:
 
-- Migrações são **aditivas** por convenção do projeto (ver
-  `docs/GUIA-OPERACAO.md` §upgrade). O histórico `0000–0041+` só faz
-  `CREATE`/`ALTER` aditivos e seeds de `novidades`.
-- `db:migrate` roda no boot do `.bat` e em `npm run dev`? — na prática
-  o `iniciar-mestre-rpg.bat` e o upgrade manual rodam `db:migrate`
-  antes de subir; `src/db/migrate.ts` é o aplicador.
+- Migrações são **aditivas por convenção**, mas não presumir que cada
+  arquivo só contém `CREATE`/`ALTER`: há migrations com backfill e
+  alterações de dados. Revisar o SQL e os efeitos sobre dados antes de
+  aprovar. Na base consultada, o histórico chegou a `0061`; conferir o
+  maior prefixo real em `servidor/migrations/` no checkout atual.
+- `db:migrate` é aplicado pelo fluxo operacional de boot/upgrade e por
+  `npm run db:migrate`. `npm run dev` executa `tsx watch src/index.ts`;
+  não presumir que ele migra automaticamente sem conferir o bootstrap
+  no SHA atual. `src/db/migrate.ts` é o aplicador.
 - **Nunca** gerar migration com `drizzle-kit push` ou editar SQL de
   migration já aplicada sem migração corretiva.
 - `servidor/src/db/backup-pre-update.ts` + `trava-instancia.ts`:

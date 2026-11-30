@@ -2,15 +2,20 @@
 
 ## Princípios
 
-1. **Estado real ou nada.** Skills documentam o código como ele é.
-   Arquitetura imaginária, regras inventadas ou APIs que não existem
-   são bugs graves — prefira apontar o arquivo-fonte a descrever de
-   memória.
-2. **Regras do jogo vêm do código.** `mestre-rpg-domain` só muda
-   quando `servidor/src/lib/` (ou docs oficiais) mudar. Dúvida sobre
-   regra de Caçadores & Caçados → consultar o código e escalar ao
-   dono; nunca inventar classe/atributo/perícia/progressão.
-3. **Sem segredos.** Este repositório é compartilhado entre agentes —
+1. **Intenção do produto vem das decisões canônicas.** Decisões
+   explícitas do dono e regras oficiais da campanha Caçadores & Caçados
+   definem o comportamento esperado. O código não revoga uma decisão
+   confirmada só porque ainda implementa outra coisa.
+2. **Estado técnico vem do código atual.** Skills devem separar regra
+   pretendida de comportamento implementado. Para descrever APIs,
+   schemas, arquivos, comandos e fluxos existentes, conferir o SHA atual
+   de `mestre-rpg`; nunca inventar nem perpetuar arquitetura imaginária.
+3. **Divergência é bug ou dúvida, não uma nova regra.** Quando código e
+   decisão de produto divergirem, registrar a evidência, preservar a
+   regra confirmada e encaminhar a correção ao responsável. Quando a
+   decisão ou a documentação canônica forem ambíguas, escalar ao dono
+   antes de escolher uma interpretação.
+4. **Sem segredos.** Este repositório é compartilhado entre agentes —
    nada de credenciais, dumps de banco, dados de campanhas reais ou
    configurações de `configuracao/`.
 
@@ -41,8 +46,9 @@ metadata:
 1. Crie branch `docs/skill-<nome>` a partir de `main`.
 2. Edite a skill afetada; atualize `CHANGELOG.md` (seção
    `Unreleased`) e `AGENT_SKILLS_INVENTORY.md` se o inventário mudar.
-3. Valide: `npx skills add ./mestre-rpg-skills -l` lista as skills;
-   abra o `SKILL.md` e confira frontmatter.
+3. Valide com `node scripts/validate-skills.mjs` (frontmatter,
+   nomes únicos, licenças, versões e inventário); depois confira a
+   instalação local com `npx skills add ./mestre-rpg-skills -l`.
 4. PR para `main`; mantenedores revisam contra o código real.
 
 ## Atualizando após mudança no mestre-rpg

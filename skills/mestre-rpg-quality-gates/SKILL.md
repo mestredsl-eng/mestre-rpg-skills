@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Mestre RPG — Quality Gates
@@ -89,7 +89,7 @@ regressão ampla, consultar `_run-suites.sh` e `package.json`.
 4. **Banco:** migração nova → validar backup pré-migration e
    restauração; nunca declarar OK sem `db:migrate` limpo.
 5. **Mobile/a11y:** mudança visual → verificar viewport mobile e
-   contraste (skills `web-design-guidelines`, `e2e-testing`).
+   contraste (skills `accessibility`, `e2e-testing`).
 6. **Concorrência:** fluxos com saldo/estoque/convite/transferência →
    testes de corrida existentes como referência
    (`teste-autorizacao-concorrencia.mjs`, `teste-pontos-concorrencia.mjs`,
@@ -107,3 +107,25 @@ regressão ampla, consultar `_run-suites.sh` e `package.json`.
 - [ ] Banco íntegro; nenhuma perda de dados
 - [ ] Relatório final com: degrau alcançado, comandos rodados, SHA,
       pendências
+
+## Regras adicionais de prova e integração
+
+- O SHA é parte do resultado: toda execução de teste, homologação, revisão
+  e CI precisa ser associada ao SHA exato. Se o head mudar, repetir os gates
+  afetados; se a base mudar, validar a árvore composta do merge.
+- Diferenciar teste específico do PR, suíte de regressão e CI obrigatório.
+  Resultado verde em teste local não substitui CI; CI verde antigo não
+  aprova commit novo.
+- Homologação independente deve conter ao menos: caminho feliz, entrada
+  inválida, usuário sem permissão, dado ausente/limite, repetição/reconexão
+  e concorrência quando o domínio permitir corrida.
+- Para testes falhos, preservar o assert até provar que ele contradiz o
+  contrato. Classificar causa raiz com reprodução mínima; nunca remover
+  teste, reduzir cobertura ou inserir espera arbitrária como atalho.
+- Para interfaces, verificar desktop e mobile (incluindo 1366×768 e largura
+  móvel pertinente), overflow, foco/teclado, estados loading/erro/vazio e
+  conteúdo longo. Não "corrigir" overflow escondendo conteúdo necessário.
+- Para fluxos de campanha, validar isolamento entre campanhas e autorização
+  em cada leitura, mutação, emissão e reconexão.
+- A publicação/versão só pode ser anunciada após integração no branch alvo,
+  SHA confirmado, CI verde e artefatos de release atualizados quando exigidos.
