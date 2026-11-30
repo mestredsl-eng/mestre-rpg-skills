@@ -24,9 +24,10 @@ Formato baseado em Keep a Changelog; versionamento semântico.
 ### Notes
 
 - Esta atualização documenta decisões e evidências de 30/11/2026.
-  A proposta TG de tratar `data_alvo` como prazo de relógio real ainda
-  aguarda ratificação do Dono; até lá não há autorização para catch-up.
-  A documentação não afirma que `mundoVivoAtivo` já foi implementado.
+  O Dono ratificou congelamento integral: `data_alvo` também para durante
+  o freeze e não há catch-up na retomada. Relógio lógico e migração dos
+  acordos existentes ainda precisam ser implementados; `mundoVivoAtivo`
+  não deve ser presumido existente antes da integração.
 
 ## [1.0.0] — 2026-11-26
 
