@@ -18,19 +18,17 @@ metadata:
 
 ## Princípio fundamental
 
-O Mestre RPG **não tem classes, atributos ou perícias fixas**. O jogo é
-um "sistema de RPG livre": cada campanha carrega sua própria
-**biblioteca de regras** (`rule_sets` + `rule_definitions` no banco),
-definida pelo Mestre. Todo elemento de regra tem um `kind`:
+O projeto implementa **Caçadores & Caçados**. A campanha e sua biblioteca de
+regras configuram os elementos aplicáveis, mas isso não autoriza criar um
+sistema genérico paralelo, importar mecânicas de outros RPGs ou substituir
+os termos e procedimentos canônicos. Trabalhe com os conceitos existentes
+(talentos, perícias, habilidades, conhecimentos e demais elementos
+documentados na campanha) e confirme o vínculo e a regra no código atual.
 
-`atributo`, `talento`, `habilidade`, `conhecimento`, `profissao`,
-`especializacao`, `vantagem`, `defeito`, `poder`, `disciplina`,
-`pericia`, `caracteristica`, `item`, `veiculo`, `dinheiro`.
-
-**REGRA DE OURO:** nunca invente regras. Se a informação estiver
-ausente ou contraditória, consulte o código-fonte e a documentação do
-repositório `mestre-rpg` e peça esclarecimento ao dono. O servidor é a
-autoridade — o cliente nunca decide regra.
+**REGRA DE OURO:** nunca invente regras. Se a informação estiver ausente
+ou contraditória, consulte o código-fonte e a documentação do repositório
+`mestre-rpg` e escale ao dono. O servidor é a autoridade — o cliente
+nunca decide regra.
 
 ## Fontes autoritativas no código
 
