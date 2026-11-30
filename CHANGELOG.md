@@ -1,6 +1,6 @@
 # Changelog — mestre-rpg-skills
 
-Todos as mudanças notáveis deste repositório são documentadas aqui.
+Todas as mudanças notáveis deste repositório são documentadas aqui.
 Formato baseado em Keep a Changelog; versionamento semântico.
 
 ## [Unreleased]
@@ -33,6 +33,15 @@ Formato baseado em Keep a Changelog; versionamento semântico.
 - `mestre-rpg-git-governance` e `mestre-rpg-realtime`: alinham
   integração e resolução de testes às regras confirmadas do projeto.
 - README e inventário passam a listar oito skills exclusivas.
+
+### Updated
+
+- Atualiza as skills de arquitetura, tempo real e qualidade com o contrato transversal do Mundo Vivo, a referência de migrations e os gates temporais/visuais.
+- Registra que commits na biblioteca não comprovam a instalação de novas versões em cada máquina ou agente.
+
+### Notes
+
+- Decisão do Dono em 30/11/2026: congelamento integral do Mundo Vivo, inclusive prazos `data_alvo`, sem catch-up na retomada. Relógio lógico persistido e migração dos acordos existentes continuam pendentes; `mundoVivoAtivo` não deve ser presumido implementado.
 
 ## [1.0.0] — 2026-11-26
 

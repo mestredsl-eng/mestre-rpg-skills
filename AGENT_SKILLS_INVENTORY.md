@@ -84,9 +84,9 @@ foi carregada pelos agentes.
 | Skill | Caminho | Conteúdo |
 |---|---|---|
 | `mestre-rpg-domain` | `skills/mestre-rpg-domain/SKILL.md` | Regras Caçadores & Caçados: biblioteca por campanha, D10, iniciativa, HP/Vitalidade, pontos/XP, defeitos/poderes, Sangue, ficha, economia, autoridade do Mestre |
-| `mestre-rpg-architecture` | `skills/mestre-rpg-architecture/SKILL.md` | Monorepo real: camadas servidor/site, portas, stack, padrões fail-closed e chaves `__*` |
+| `mestre-rpg-architecture` | `skills/mestre-rpg-architecture/SKILL.md` | Monorepo real: camadas servidor/site, portas, stack, fail-closed, chaves `__*`, migrations `0000–0061+` (confirmar última no código) e regra do Mundo Vivo |
 | `mestre-rpg-database` | `skills/mestre-rpg-database/SKILL.md` | SQLite+Drizzle, migrações, backup/restauração, integridade, proibições destrutivas |
-| `mestre-rpg-realtime` | `skills/mestre-rpg-realtime/SKILL.md` | Socket.IO: rooms, eventos mesa/Internet, rate limit, barreira de restauração, OOC×diegético |
+| `mestre-rpg-realtime` | `skills/mestre-rpg-realtime/SKILL.md` | Socket.IO: rooms, mesa/Internet, rate limit, barreira de restauração, OOC×diegético e contrato Mundo Vivo (com distinção de implementação pendente) |
 | `mestre-rpg-ui-ux` | `skills/mestre-rpg-ui-ux/SKILL.md` | Terror & Mistério, tokens, telas por papel, mobile, WCAG |
 | `mestre-rpg-git-governance` | `skills/mestre-rpg-git-governance/SKILL.md` | Convenções de branch/commit/PR/worktree + verificação obrigatória do GitHub |
 | `mestre-rpg-agent-workflow` | `skills/mestre-rpg-agent-workflow/SKILL.md` | Papéis dos agentes, contratos de tarefa, paralelismo, handoffs e gates de integração |
@@ -107,7 +107,9 @@ Cursor, Codex, Cline, Amp, Windsurf/Cascade e demais listados pelo
 `skills`). Ver `npx skills list -g` para a lista vigente.
 
 Observação: agentes que trabalham em **outros computadores** precisam
-repetir a instalação — ver `installation/README.md`.
+repetir a instalação — ver `installation/README.md`. Um commit posterior
+na biblioteca não atualiza automaticamente cada ambiente; a instalação
+de uma versão nova deve ser comprovada separadamente por máquina/agente.
 
 ## 4. Pendências e riscos conhecidos
 
