@@ -11,7 +11,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Mestre RPG — Domínio (Caçadores & Caçados)
@@ -62,6 +62,12 @@ nunca decide regra.
 - Se o código atual, testes antigos ou documentação técnica divergirem
   desta regra confirmada pelo dono, registrar a divergência e corrigir a
   implementação/testes sem enfraquecer a regra de produto.
+- **Divergência já observada na base consultada para esta revisão:**
+  `servidor/src/lib/d10.ts` ainda contém `classificarD10` com face
+  interna 10 → acerto crítico e face 1 → erro crítico; o resolvedor de
+  ações reutiliza essa classificação. Isso não transforma a convenção
+  por face em regra aprovada. Tratar como incompatibilidade a corrigir,
+  não como precedente para novas funcionalidades.
 - Consultar o motor e a apresentação no SHA atual antes de documentar
   nomes de funções, faces exibidas ou detalhes internos de implementação.
 
@@ -124,17 +130,22 @@ Não confundir com o pool D10 da ficha.
   `limiteDefeitos` — configuráveis por campanha.
 - `selecao_nivel` liga campo a elemento com níveis graduados; custo por
   nível pode ser negativo (concede pontos).
-- Pontos de Sangue: o recurso existente na ficha é a reserva para usos de
-  Poder — não criar uma segunda ficha ou mana paralela. Capacidade máxima
-  e saldo atual são conceitos diferentes. A regra de produto estabelece
-  custo de 1 PS por uso de Poder; validar no servidor e registrar cada
-  consumo no histórico próprio.
+- Pontos de Sangue: usar o recurso já existente na ficha — não criar
+  segunda ficha ou mana paralela. Capacidade máxima e saldo atual são
+  conceitos diferentes. **Cada uso de Poder consome 1 PS**, tanto na
+  ativação narrativa quanto no uso associado a teste; validar no servidor
+  e registrar cada consumo no ledger/histórico próprio.
 - Recuperação conforme a natureza: humano recupera ao **Descansar**;
   vampiro recupera ao **Alimentar-se**. Não oferecer recuperação de uma
   natureza a outra por conveniência de implementação.
-- Fail-closed: natureza sem mapeamento é desconhecida; configuração
-  parcial é rejeitada. Custo configurado por `key` no ruleset — não
-  inventar custo nem assumir natureza a partir de campo ausente.
+- Natureza desconhecida ou configuração parcial: fail-closed; nunca
+  inferir natureza por ausência de dados.
+- **Divergência já observada na base consultada para esta revisão:**
+  `sangue-acoes.ts` resolve custos por `key` e trata custo ausente como
+  gratuito; o caminho de D10 também recebe custo resolvido pela
+  configuração. Isso diverge da decisão de produto de 1 PS por uso.
+  Não documentar custo zero como regra: registrar e corrigir a
+  implementação para preservar o custo canônico de 1 PS.
 - Exceção estreita: `config.sangue.campoCapacidadeId` permite compra de
   XP do nível de capacidade — somente quando o vínculo escreve
   exatamente naquele campo (`excecaoCapacidadeSangueDe`).
@@ -149,7 +160,7 @@ Não confundir com o pool D10 da ficha.
   `mestre`, `selecionados`), `editavelPor` (`jogador`, `mestre`,
   `ambos`), `semantico`, vínculo `regra`/`regraKind` com a biblioteca.
 - Chaves `__*` são **reservadas** a metadados internos (`__xp`,
-  `__hp`, `__vitalidade`, `__pontos`) — IDs de campo nunca começam com
+  `__hp`, `__vitalidade`, `__pontos`, `__sangue`) — IDs de campo nunca começam com
   `__`; `validarFicha` descarta chaves desconhecidas.
 - Formatação numérica brasileira: `parseNumeroBR` tolera legados
   (`"1.111,11"`).
@@ -181,8 +192,10 @@ Não confundir com o pool D10 da ficha.
 ## O que NÃO fazer
 
 - Não criar classes/poderes/perícias "genéricos" fora da biblioteca.
-- Não hardcodar custos, dados ou progressões — tudo vem de
-  `rule_sets`/`rule_definitions`/`configRegras` da campanha.
+- Não hardcodar custos configuráveis de criação/XP ou progressões;
+  esses valores vêm da campanha. **Exceção de produto:** cada uso de
+  Poder custa 1 PS; configuração ausente não pode tornar o uso gratuito
+  nem substituir essa regra.
 - Não alterar `characters.data.__*` fora dos módulos dedicados.
 - Não expor valores internos do D10, atributos privados ou vida de NPC
   a jogadores/espectadores.
