@@ -1,6 +1,6 @@
 # Inventário de Agent Skills — Mestre RPG
 
-Data da implantação: **2026-11-26**
+Snapshot inicial da implantação: **2026-11-26**
 Instalador: `skills` CLI **v1.9.0** (`npx skills`)
 Escopo: **global** (`-g`), todos os agentes detectados (`-a '*'`)
 Destino canônico: `~/.agents/skills/<nome>` (+ symlinks por agente)
@@ -67,14 +67,19 @@ kvsankar/agent-reviewer-skills      a1ddfd4dbe0dfe1fd254bf8d9e89dd607815af96
 | Playwright | `playwright-test-reviewer` | reviewer de testes Playwright; `e2e-testing` já cobre autoria E2E com Playwright |
 | Code Review | `requesting-code-review` + `receiving-code-review` (superpowers) + `frontend-code-review` (danielteles, meta-orquestrador) | cobre pedido, recebimento e revisão frontend orquestrada |
 
-## 2. Skills exclusivas (7) — `mestredsl-eng/mestre-rpg-skills`
+## 2. Skills exclusivas (8) — `mestredsl-eng/mestre-rpg-skills`
 
-Repositório: **privado** `github.com/mestredsl-eng/mestre-rpg-skills`,
-branch `main`. Instaladas globalmente via
+Repositório: **privado** `github.com/mestredsl-eng/mestre-rpg-skills`.
+O inventário abaixo descreve as oito skills presentes nesta proposta
+de repositório. **A implantação global comprovada é um snapshot anterior:**
+o comando
 `npx skills add mestredsl-eng/mestre-rpg-skills -g -a '*' -s '*'`
-no commit `429bd4afa6204c454106136c9f6bd47800dfbdc3` (2026-11-26) —
-destino `~/.agents/skills/mestre-rpg-*` com links para todos os
-agentes detectados.
+foi executado no commit `429bd4afa6204c454106136c9f6bd47800dfbdc3`
+(2026-11-26), quando havia sete skills exclusivas. A nova
+`mestre-rpg-agent-workflow` só pode ser contada como instalada nos
+agentes depois de mesclar esta alteração e repetir/verificar a instalação
+em cada ambiente. Não inferir que uma skill existente na branch da PR já
+foi carregada pelos agentes.
 
 | Skill | Caminho | Conteúdo |
 |---|---|---|
@@ -84,9 +89,16 @@ agentes detectados.
 | `mestre-rpg-realtime` | `skills/mestre-rpg-realtime/SKILL.md` | Socket.IO: rooms, mesa/Internet, rate limit, barreira de restauração, OOC×diegético e contrato Mundo Vivo (com distinção de implementação pendente) |
 | `mestre-rpg-ui-ux` | `skills/mestre-rpg-ui-ux/SKILL.md` | Terror & Mistério, tokens, telas por papel, mobile, WCAG |
 | `mestre-rpg-git-governance` | `skills/mestre-rpg-git-governance/SKILL.md` | Convenções de branch/commit/PR/worktree + verificação obrigatória do GitHub |
-| `mestre-rpg-quality-gates` | `skills/mestre-rpg-quality-gates/SKILL.md` | Escada Implementado→Entregue, comandos reais, evidências/SHA, gates temporais e comparação visual A/B |
+| `mestre-rpg-agent-workflow` | `skills/mestre-rpg-agent-workflow/SKILL.md` | Papéis dos agentes, contratos de tarefa, paralelismo, handoffs e gates de integração |
+| `mestre-rpg-quality-gates` | `skills/mestre-rpg-quality-gates/SKILL.md` | Escada Implementado→Entregue, comandos reais, evidências e SHA |
+
 
 ## 3. Agentes que receberam a instalação
+
+**Escopo histórico:** a tabela abaixo registra a detecção feita no
+ambiente em 2026-11-26; não é telemetria de execução nem prova de que
+cada agente está ativo nesta sessão. Após o merge da oitava skill,
+reinstalar e conferir os destinos em cada máquina/ambiente.
 
 Instalação global com `-a '*'`: o instalador detectou e linkou para
 **todos os agentes suportados na máquina** (~55 destinos universais em
