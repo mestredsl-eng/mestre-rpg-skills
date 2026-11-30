@@ -179,3 +179,16 @@ Não confundir com o pool D10 da ficha.
   a jogadores/espectadores.
 - Não tratar ausente/contraditório como "valor padrão inventado" —
   fail-closed e escalar ao dono.
+
+## Precedência das regras de produto (atualização do dono)
+
+As decisões explícitas do dono do projeto e a documentação canônica da campanha **Caçadores & Caçados** prevalecem sobre exemplos antigos, suposições genéricas de RPG e descrições históricas desta skill. Se o código divergir de uma regra confirmada, não normalize a divergência como comportamento correto: registre-a como possível bug, reproduza-a e escale ao dono quando houver ambiguidade de produto.
+
+- Não enquadrar o jogo como sistema genérico, não criar mecânicas paralelas e não importar convenções de outros RPGs. Use os conceitos e termos já existentes em Caçadores & Caçados: talentos, perícias, habilidades e conhecimentos, conforme a regra aplicável.
+- Não inferir classe, natureza, espécie, profissão, capacidade ou progressão a partir de ausência de dados. Falha de configuração ou vínculo desconhecido deve ser tratada de modo seguro e explícito.
+- **Resolução D10:** os resultados são erro crítico, erro, acerto e acerto crítico. A resolução é por cancelamento de quantidades: cada erro crítico cancela um acerto; cada acerto crítico cancela um erro; cada erro cancela um acerto. Críticos não cancelam outros críticos. Não substituir isso por regra de face natural 1/10, nem por uma soma genérica de sucessos, nem decidir o resultado apenas pela face. Testar combinações e saldo final de resultados; se a implementação divergir, corrigir a implementação, não a regra.
+- **Sangue/Poder:** usar o recurso Sangue/Poder já existente na ficha e seus contratos/metadados reservados; não criar uma segunda ficha ou mana paralela. Capacidade e saldo são conceitos diferentes. Recuperação e custo seguem a regra de cada natureza/personagem e a configuração canônica.
+- **Mundo Vivo:** o mundo simula somente enquanto o servidor está ligado; desligado, o mundo congela, sem avanço retroativo. NPCs, notícias, instituições e acontecimentos devem compartilhar uma linha histórica coerente. NPC não conhece fatos sem fonte plausível de conhecimento. Geração em lote deve respeitar escala controlada: mundo amplo, mas não gigantesco nem acima de centenas de milhares de NPCs.
+- **Morte mecânica e registro civil são eixos distintos.** Não sincronizar automaticamente morte de ficha com óbito civil, nem ressurreição com reativação civil. Cada transição precisa respeitar autoridade e registro próprios.
+
+Essas decisões definem intenção de produto; detalhes de implementação, nomes de funções, schemas e endpoints devem ser conferidos no SHA atual do repositório principal antes de serem documentados como estado existente.
