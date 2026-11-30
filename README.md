@@ -44,14 +44,9 @@ versão (commit) e destino. Resumo das 12 obrigatórias:
 | `mestre-rpg-realtime` | Socket.IO: rooms, eventos da mesa e Internet diegética, rate limit, barreira de restauração |
 | `mestre-rpg-ui-ux` | Identidade Terror & Mistério, telas por papel, mobile, acessibilidade |
 | `mestre-rpg-git-governance` | Branches, PRs, worktrees, verificação obrigatória do estado GitHub |
+| `mestre-rpg-agent-workflow` | Papéis PAI/FILHO/INTERMEDIÁRIO, gerentes, contratos de tarefa e integração por SHA |
 | `mestre-rpg-quality-gates` | Escada Implementado→Entregue, comandos de verificação, evidências |
 
-
-### Skill operacional dos agentes
-
-| Skill | Escopo |
-|---|---|
-| `mestre-rpg-agent-workflow` | Papéis PAI/FILHO/INTERMEDIÁRIO, gerentes, distribuição, dependências, evidências, revisão independente e integração por SHA |
 
 ## Instalação rápida
 
