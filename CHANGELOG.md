@@ -5,29 +5,43 @@ Formato baseado em Keep a Changelog; versionamento semântico.
 
 ## [Unreleased]
 
-### Changed
+### Added
+- Skill `mestre-rpg-agent-workflow`: papéis, distribuição, paralelismo,
+  handoffs, evidência e regra de integração dos agentes.
 
-- `mestre-rpg-realtime`: registra o ciclo de vida canônico do Mundo Vivo,
-  a distinção entre configuração manual e simulação autônoma e o estado
-  ainda pendente do relógio de campanha; não presume que o helper já exista.
-- `mestre-rpg-architecture`: atualiza a referência de migrations para
-  `0000–0061+` e exige conferir a migration mais recente no código.
-- `mestre-rpg-quality-gates`: remove a orientação para usar a skill
-  pública retirada `web-design-guidelines`, substitui por
-  `styling-and-design-tokens` + `accessibility` e fortalece os gates
-  de simulação temporal e comparação visual A/B da #132.
-- `README.md` e `AGENT_SKILLS_INVENTORY.md`: atualizam o escopo das
-  skills exclusivas e registram que commits na biblioteca não provam
-  a atualização de cada agente/máquina. O histórico de origem, licença,
-  commits e validações da instalação inicial foi preservado.
+### Changed
+- `CONTRIBUTING.md` separa regras canônicas de produto de fatos de
+  implementação; divergências passam a ser registradas como bugs, não
+  incorporadas como novas regras.
+- `mestre-rpg-domain` documenta incompatibilidades encontradas no código
+  consultado: classificação D10 por face natural e custo de Sangue que
+  pode cair para zero por configuração ausente.
+- `mestre-rpg-git-governance` remove a referência legada que sugeria
+  branches pré-rebase e torna a proibição de rebase inequívoca.
+- `mestre-rpg-database` atualiza o inventário para as 73 tabelas e as
+  migrations até 0061 observadas na base consultada.
+- `AGENT_SKILLS_INVENTORY.md` distingue as oito skills na proposta da
+  instalação global anterior, que comprovadamente continha sete.
+- Adiciona `scripts/validate-skills.mjs` e workflow GitHub Actions para
+  validar metadados, licenças, versões e cobertura do inventário em PRs.
+- `mestre-rpg-domain`: remove instrução D10 conflitante e explicita
+  decisões canônicas de Caçadores & Caçados, Sangue/Poder, Mundo Vivo e
+  separação entre morte mecânica e registro civil.
+- `mestre-rpg-quality-gates`: exige prova vinculada ao SHA exato,
+  homologação independente, classificação de falhas e validação da
+  composição após mudança de base.
+- `mestre-rpg-git-governance` e `mestre-rpg-realtime`: alinham
+  integração e resolução de testes às regras confirmadas do projeto.
+- README e inventário passam a listar oito skills exclusivas.
+
+### Updated
+
+- Atualiza as skills de arquitetura, tempo real e qualidade com o contrato transversal do Mundo Vivo, a referência de migrations e os gates temporais/visuais.
+- Registra que commits na biblioteca não comprovam a instalação de novas versões em cada máquina ou agente.
 
 ### Notes
 
-- Esta atualização documenta decisões e evidências de 30/11/2026.
-  O Dono ratificou congelamento integral: `data_alvo` também para durante
-  o freeze e não há catch-up na retomada. Relógio lógico e migração dos
-  acordos existentes ainda precisam ser implementados; `mundoVivoAtivo`
-  não deve ser presumido existente antes da integração.
+- Decisão do Dono em 30/11/2026: congelamento integral do Mundo Vivo, inclusive prazos `data_alvo`, sem catch-up na retomada. Relógio lógico persistido e migração dos acordos existentes continuam pendentes; `mundoVivoAtivo` não deve ser presumido implementado.
 
 ## [1.0.0] — 2026-11-26
 
@@ -57,4 +71,4 @@ Formato baseado em Keep a Changelog; versionamento semântico.
   aplicados a código de domínio real, sem tocar o projeto principal.
 - Resolução de licenciamento: skills do `vercel-labs/agent-skills`
   (sem LICENSE) removidas e substituídas por equivalentes CC-BY-4.0.
-  Todas as 25 skills públicas instaladas têm licença MIT ou CC-BY-4.0.
+  Todas as 25 skills públicas têm licença MIT ou CC-BY-4.0.
