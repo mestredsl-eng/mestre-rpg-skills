@@ -12,10 +12,14 @@ Formato baseado em Keep a Changelog; versionamento semântico.
   ainda pendente do relógio de campanha; não presume que o helper já exista.
 - `mestre-rpg-architecture`: atualiza a referência de migrations para
   `0000–0061+` e exige conferir a migration mais recente no código.
-- `mestre-rpg-quality-gates`: remove referência à skill pública
-  desinstalada `web-design-guidelines`, substitui por
+- `mestre-rpg-quality-gates`: remove a orientação para usar a skill
+  pública retirada `web-design-guidelines`, substitui por
   `styling-and-design-tokens` + `accessibility` e fortalece os gates
   de simulação temporal e comparação visual A/B da #132.
+- `README.md` e `AGENT_SKILLS_INVENTORY.md`: atualizam o escopo das
+  skills exclusivas e registram que commits na biblioteca não provam
+  a atualização de cada agente/máquina. O histórico de origem, licença,
+  commits e validações da instalação inicial foi preservado.
 
 ### Notes
 
