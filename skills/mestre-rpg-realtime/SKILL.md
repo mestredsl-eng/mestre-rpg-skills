@@ -4,13 +4,13 @@ description: >-
   Tempo real do Mestre RPG com Socket.IO: handshake autenticado, rooms
   por usuário/sessão/campanha/personagem, eventos da mesa (chat OOC,
   testes D10, turnos, timer, VTT), Internet diegética, rate limit,
-  barreira de restauração e prevenção de duplicidade. Use ao tocar
-  sockets, sincronização, turnos, reconexão ou permissões em tempo
-  real — preserve a separação chat OOC × Internet diegética.
+  barreira de restauração, prevenção de duplicidade e ciclo de vida
+  do Mundo Vivo. Use ao tocar sockets, sincronização, turnos,
+  reconexão, permissões ou qualquer efeito temporal/autônomo.
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Mestre RPG — Tempo Real (Socket.IO)
@@ -39,9 +39,10 @@ metadata:
 embrulha em `opCampanhaALS` + libera leases no `finally`):
 
 `mesa:entrar`, `mesa:sair`, `mesa:vtt:mapa`, `mesa:vtt:token`,
-`mesa:vtt:nevoa`, `mesa:vtt:nevoa:sincronizar`, `mesa:vtt:sincronizar`,
-`mesa:mensagem` (chat OOC), `mesa:teste:pedir`, `mesa:teste:rolar`,
-`mesa:rolar`, `mesa:teste:decidir`, `mesa:turno`, `mesa:timer`.
+`mesa:vtt:nevoa`, `mesa:vtt:nevoa:sincronizar`,
+`mesa:vtt:sincronizar`, `mesa:mensagem` (chat OOC),
+`mesa:teste:pedir`, `mesa:teste:rolar`, `mesa:rolar`,
+`mesa:teste:decidir`, `mesa:turno`, `mesa:timer`.
 
 **Internet diegética** (`sockets/internet.ts`):
 
@@ -89,6 +90,71 @@ Sangue (HMAC v2, ver `teste-sangue-*`).
 10. **Reconexão** — estado persistido no banco/`vtt_state`; o cliente
     re-sincroniza via `mesa:vtt:sincronizar`, `internet:conversa-*`.
     Eventos não são "replay": projeções atuais são reenviadas.
+
+## Mundo Vivo — contrato de produto e estado de implementação
+
+A regra de produto foi fechada pelo Dono em 30/11/2026 e é
+**transversal**: NPCs, economia/ledger, política, órgãos públicos,
+territórios, Internet, eventos e qualquer sistema autônomo devem
+respeitá-la.
+
+A simulação autônoma só avança quando as três condições forem
+verdadeiras simultaneamente:
+
+1. campanha com status `andamento`;
+2. pelo menos uma sessão da campanha com status `ativa`;
+3. processo do servidor em execução.
+
+Se qualquer condição for falsa, o mundo congela. Ao voltar a ficar
+elegível, retoma-se o estado persistido **sem catch-up**, sem
+compensar downtime e sem executar ticks atrasados. `preparacao`
+permite configurar o mundo, mas não simulação autônoma;
+`pausada` congela; `concluida` e `arquivada` encerram a simulação
+definitivamente e preservam os dados.
+
+**Semântica de mesa:** o schema atual permite mais de uma sessão
+`ativa` por campanha; o contrato desta fatia é booleano:
+existe ao menos uma sessão ativa. Não introduzir unicidade de sessão
+ativa nem contar sessões para acelerar a simulação sem nova decisão
+de produto.
+
+**Configuração manual não é simulação:** criação e materialização de
+lotes de NPC por comando explícito do Mestre são autoria/configuração
+do mundo e devem continuar disponíveis durante `preparacao`, mesmo
+sem sessão ativa. Não aplicar `mundoVivoAtivo` como bloqueio a essa
+ferramenta. O comportamento autônomo posterior dos NPCs, porém,
+continua subordinado ao predicado central.
+
+**Estado de implementação — não confundir decisão com código:**
+`mundoVivoAtivo(campaignId)` é o nome proposto para o predicado
+canônico server-side, mas não o trate como helper já existente até
+que esteja implementado, testado e integrado em `main`. Não espalhe
+condições equivalentes por módulos; a implementação deve oferecer
+uma única fonte de verdade e uma forma transacional para os pontos
+de escrita.
+
+### Tempo de campanha e patrocínios
+
+O schema de `campaign_timeline.tempo_mundo` documenta que o campo
+pode ser `NULL` (“sem relógio hoje”). Ele é metadado da timeline,
+não deve ser tratado como relógio lógico existente.
+
+A liquidação de patrocínios `data_alvo` atualmente compara com
+`new Date()`, possui sweep periódico e ainda tem caminhos GET que
+podem movimentar saldo/ledger. Isso não satisfaz o congelamento sem
+catch-up. Até o contrato técnico de relógio/data-alvo ser adjudicado:
+
+- não considerar o relógio real do servidor como tempo do mundo;
+- não criar relógios locais por módulo;
+- não resolver o problema apenas adicionando um gate ao `setInterval`;
+- não permitir que GET de lista/detalhe movimente saldo ou ledger;
+- manter qualquer mutação financeira atômica, autorizada e idempotente;
+- não alterar a semântica de `data_alvo` nem liquidar retroativamente
+  acordos aceitos sem decisão explícita sobre o relógio canônico.
+
+A aceitação explícita de um acordo `imediato` é ação de usuário,
+não tick autônomo; mantenha a distinção, sem presumir que ela dispensa
+as regras normais de autorização e mutação da campanha.
 
 ## Dados D10 na mesa
 
