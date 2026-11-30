@@ -1,9 +1,28 @@
 # Changelog — mestre-rpg-skills
 
-Todos as mudanças notáveis deste repositório são documentadas aqui.
+Todas as mudanças notáveis deste repositório são documentadas aqui.
 Formato baseado em Keep a Changelog; versionamento semântico.
 
 ## [Unreleased]
+
+### Changed
+
+- `mestre-rpg-realtime`: registra o ciclo de vida canônico do Mundo Vivo,
+  a distinção entre configuração manual e simulação autônoma e o estado
+  ainda pendente do relógio de campanha; não presume que o helper já exista.
+- `mestre-rpg-architecture`: atualiza a referência de migrations para
+  `0000–0061+` e exige conferir a migration mais recente no código.
+- `mestre-rpg-quality-gates`: remove referência à skill pública
+  desinstalada `web-design-guidelines`, substitui por
+  `styling-and-design-tokens` + `accessibility` e fortalece os gates
+  de simulação temporal e comparação visual A/B da #132.
+
+### Notes
+
+- Esta atualização documenta decisões e evidências de 30/11/2026.
+  O contrato do relógio lógico e da semântica de `data_alvo` permanece
+  pendente de adjudicação; a documentação não afirma que o código
+  principal já implementou `mundoVivoAtivo`.
 
 ## [1.0.0] — 2026-11-26
 
@@ -33,4 +52,4 @@ Formato baseado em Keep a Changelog; versionamento semântico.
   aplicados a código de domínio real, sem tocar o projeto principal.
 - Resolução de licenciamento: skills do `vercel-labs/agent-skills`
   (sem LICENSE) removidas e substituídas por equivalentes CC-BY-4.0.
-  Todas as 25 skills públicas têm licença MIT ou CC-BY-4.0.
+  Todas as 25 skills públicas instaladas têm licença MIT ou CC-BY-4.0.
