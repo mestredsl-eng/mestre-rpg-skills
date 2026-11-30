@@ -42,7 +42,7 @@ versão (commit) e destino. Resumo das 12 obrigatórias:
 | `mestre-rpg-architecture` | Monorepo real: servidor (Express+Socket.IO+Drizzle+SQLite) e site (React+Vite), camadas, limites e regra transversal do Mundo Vivo |
 | `mestre-rpg-database` | SQLite+Drizzle, migrações, backup/restauração, integridade |
 | `mestre-rpg-realtime` | Socket.IO: rooms, mesa/Internet, rate limit, barreira de restauração e ciclo de vida do Mundo Vivo |
-| `mestre-rpg-ui-ux` | Identidade Terror & Mistério, telas por papel, mobile, acessibilidade e modernização progressiva |
+| `mestre-rpg-ui-ux` | Identidade Terror & Mistério, telas por papel, mobile e acessibilidade |
 | `mestre-rpg-git-governance` | Branches, PRs, worktrees, verificação obrigatória do estado GitHub |
 | `mestre-rpg-quality-gates` | Escada Implementado→Entregue, build/testes, evidências/SHA, gates temporais e comparação visual |
 
