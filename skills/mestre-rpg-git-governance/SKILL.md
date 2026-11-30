@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Mestre RPG — Governança Git
@@ -54,8 +54,12 @@ desatualizado amanhã.
 3. Commits pequenos e atômicos, mensagem no padrão do histórico.
 4. Push + PR para `main`; aguardar checks de CI
    (`.github/workflows/ci.yml`, `ci-*.yml`, `assistente-dev.yml`).
-5. Nunca force-push em `main`/PRs alheios; `backup/*` branches
-   preservam estado pré-rebase — não apagar.
+5. **Nunca force-push nem rebaseie branches de trabalho.** Não
+   reescreva histórico de `main` ou de branches de outros agentes.
+   Atualize branch dependente por merge explícito de `origin/main`
+   e valide novamente a árvore composta. Branches `backup/*` são
+   snapshots de segurança, não autorização para rebase; não as apague
+   enquanto forem referenciadas por uma operação em andamento.
 
 ## Trabalho paralelo entre agentes
 
