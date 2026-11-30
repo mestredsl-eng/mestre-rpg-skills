@@ -124,12 +124,17 @@ Não confundir com o pool D10 da ficha.
   `limiteDefeitos` — configuráveis por campanha.
 - `selecao_nivel` liga campo a elemento com níveis graduados; custo por
   nível pode ser negativo (concede pontos).
-- Pontos de Sangue (`sangue.habilitado`, default **off**): bloco
-  aditivo com capacidade, naturezas (rótulos livres da campanha) e
-  recuperação canônica `descansar`/`alimentar`. Fail-closed: natureza
-  sem mapeamento é desconhecida; configuração parcial é rejeitada.
-  Custo de ativação de poder por `key` no ruleset — campo sem entrada
-  = gratuito; negativo/NaN rejeitado.
+- Pontos de Sangue: o recurso existente na ficha é a reserva para usos de
+  Poder — não criar uma segunda ficha ou mana paralela. Capacidade máxima
+  e saldo atual são conceitos diferentes. A regra de produto estabelece
+  custo de 1 PS por uso de Poder; validar no servidor e registrar cada
+  consumo no histórico próprio.
+- Recuperação conforme a natureza: humano recupera ao **Descansar**;
+  vampiro recupera ao **Alimentar-se**. Não oferecer recuperação de uma
+  natureza a outra por conveniência de implementação.
+- Fail-closed: natureza sem mapeamento é desconhecida; configuração
+  parcial é rejeitada. Custo configurado por `key` no ruleset — não
+  inventar custo nem assumir natureza a partir de campo ausente.
 - Exceção estreita: `config.sangue.campoCapacidadeId` permite compra de
   XP do nível de capacidade — somente quando o vínculo escreve
   exatamente naquele campo (`excecaoCapacidadeSangueDe`).
@@ -191,7 +196,8 @@ As decisões explícitas do dono do projeto e a documentação canônica da camp
 - Não enquadrar o jogo como sistema genérico, não criar mecânicas paralelas e não importar convenções de outros RPGs. Use os conceitos e termos já existentes em Caçadores & Caçados: talentos, perícias, habilidades e conhecimentos, conforme a regra aplicável.
 - Não inferir classe, natureza, espécie, profissão, capacidade ou progressão a partir de ausência de dados. Falha de configuração ou vínculo desconhecido deve ser tratada de modo seguro e explícito.
 - **Resolução D10:** os resultados são erro crítico, erro, acerto e acerto crítico. A resolução é por cancelamento de quantidades: cada erro crítico cancela um acerto; cada acerto crítico cancela um erro; cada erro cancela um acerto. Críticos não cancelam outros críticos. Não substituir isso por regra de face natural 1/10, nem por uma soma genérica de sucessos, nem decidir o resultado apenas pela face. Testar combinações e saldo final de resultados; se a implementação divergir, corrigir a implementação, não a regra.
-- **Sangue/Poder:** usar o recurso Sangue/Poder já existente na ficha e seus contratos/metadados reservados; não criar uma segunda ficha ou mana paralela. Capacidade e saldo são conceitos diferentes. Recuperação e custo seguem a regra de cada natureza/personagem e a configuração canônica.
+- **Sangue/Poder:** usar o recurso já existente na ficha. Capacidade e saldo são diferentes; cada uso de Poder consome 1 PS. Humano recupera ao Descansar; vampiro ao Alimentar-se. Não criar recurso paralelo.
+- **Natureza:** Necromancia é um Poder; humano que realmente manifesta Poder é Meta-humano. Natureza desconhecida, por si só, não classifica personagem como Meta-humano.
 - **Mundo Vivo:** o mundo simula somente enquanto o servidor está ligado; desligado, o mundo congela, sem avanço retroativo. NPCs, notícias, instituições e acontecimentos devem compartilhar uma linha histórica coerente. NPC não conhece fatos sem fonte plausível de conhecimento. Geração em lote deve respeitar escala controlada: mundo amplo, mas não gigantesco nem acima de centenas de milhares de NPCs.
 - **Morte mecânica e registro civil são eixos distintos.** Não sincronizar automaticamente morte de ficha com óbito civil, nem ressurreição com reativação civil. Cada transição precisa respeitar autoridade e registro próprios.
 
