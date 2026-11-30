@@ -141,20 +141,30 @@ não deve ser tratado como relógio lógico existente.
 
 A liquidação de patrocínios `data_alvo` atualmente compara com
 `new Date()`, possui sweep periódico e ainda tem caminhos GET que
-podem movimentar saldo/ledger. Isso não satisfaz o congelamento sem
-catch-up. Até o contrato técnico de relógio/data-alvo ser adjudicado:
+podem movimentar saldo/ledger. `campaign_timeline.tempo_mundo` não é
+um relógio lógico utilizável: pode ser `NULL` (“sem relógio hoje”).
 
-- não considerar o relógio real do servidor como tempo do mundo;
+**Proposta TG ainda não ratificada pelo Dono:** tratar `data_alvo` como
+obrigação de relógio real que amadurece durante o congelamento e liquida
+no primeiro momento elegível. Isso é uma exceção de produto ao congelamento
+econômico, não mero detalhe técnico. O veredito original inclui economia/
+ledger e proíbe catch-up; portanto, não adotar essa exceção por inferência.
+
+Até ratificação explícita do Dono:
+
+- não executar liquidação automática de `data_alvo` durante freeze nem
+  disparar liquidações retroativas na retomada;
+- não considerar relógio real do servidor como tempo do mundo;
 - não criar relógios locais por módulo;
 - não resolver o problema apenas adicionando um gate ao `setInterval`;
 - não permitir que GET de lista/detalhe movimente saldo ou ledger;
 - manter qualquer mutação financeira atômica, autorizada e idempotente;
-- não alterar a semântica de `data_alvo` nem liquidar retroativamente
-  acordos aceitos sem decisão explícita sobre o relógio canônico.
+- preservar o estado/semântica dos acordos já aceitos, sem liquidação
+  automática até que a consequência do downtime seja decidida.
 
-A aceitação explícita de um acordo `imediato` é ação de usuário,
-não tick autônomo; mantenha a distinção, sem presumir que ela dispensa
-as regras normais de autorização e mutação da campanha.
+A aceitação explícita de um acordo `imediato` é uma ação bilateral de
+usuários, não tick autônomo; mantenha essa distinção, sujeita às regras
+normais de autorização e mutação da campanha.
 
 ## Dados D10 na mesa
 
