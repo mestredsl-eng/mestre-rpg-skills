@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Mestre RPG — Quality Gates
@@ -75,6 +75,7 @@ regressão ampla, consultar `_run-suites.sh` e `package.json`.
 | `site/src/*` | `npm run build` (tsc -b pega tipos) + homologação visual/funcional da tela |
 | `servidor/src/db/schema.ts` ou `migrations/` | `db:generate` + `db:migrate` em banco de teste + `teste-integridade-sqlite.mjs`/`teste-backup-pre-migration.mjs` |
 | Regras do jogo (`regras.ts`, `progressao.ts`, `vida.ts`, `d10.ts`) | testes de unidade do motor + suíte de regras da campanha (`teste-regras.mjs`, `teste-d10*.mjs`, `teste-progressao-xp.mjs`…) |
+| Sistemas temporais/autônomos | matriz campanha × sessão × processo; pausa/retomada; reinício; ausência de catch-up; concorrência e atomicidade no ponto de mutação |
 | Qualquer PR | CI verde + evidência + SHA |
 
 ## Regras invioláveis
@@ -88,13 +89,22 @@ regressão ampla, consultar `_run-suites.sh` e `package.json`.
    teste novo.
 4. **Banco:** migração nova → validar backup pré-migration e
    restauração; nunca declarar OK sem `db:migrate` limpo.
-5. **Mobile/a11y:** mudança visual → verificar viewport mobile e
-   contraste (skills `web-design-guidelines`, `e2e-testing`).
-6. **Concorrência:** fluxos com saldo/estoque/convite/transferência →
+5. **Mobile/a11y:** mudança visual exige desktop/tablet/mobile,
+   navegação por teclado, foco visível, nomes acessíveis, contraste
+   WCAG AA e `prefers-reduced-motion`. As skills públicas instaladas
+   de referência são `styling-and-design-tokens` e `accessibility`
+   (além de `e2e-testing` para automação); não referenciar
+   `web-design-guidelines`, que foi removida da seleção do projeto.
+6. **Comparação visual #132:** na modernização do shell/telas, guardar
+   baseline "antes" e capturas "depois" no mesmo SHA, nos viewports
+   1366×768, 768×1024 e 390×844. Verificar overflow, hierarquia,
+   densidade, navegação e preservação dos fluxos; não aceitar apenas
+   mudança de cor, borda, sombra ou imagem como redesign estrutural.
+7. **Concorrência:** fluxos com saldo/estoque/convite/transferência →
    testes de corrida existentes como referência
    (`teste-autorizacao-concorrencia.mjs`, `teste-pontos-concorrencia.mjs`,
    `teste-financeiro-atomico.mjs`).
-7. **Falha não é conclusão:** se um gate falhar, reportar o estado
+8. **Falha não é conclusão:** se um gate falhar, reportar o estado
    real (Implementado/Testado-parcial) e o bloqueio — nunca omitir.
 
 ## Definition of Done (resumo)
