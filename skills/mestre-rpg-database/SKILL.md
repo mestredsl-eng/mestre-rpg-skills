@@ -10,7 +10,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Mestre RPG — Banco de Dados
@@ -40,12 +40,13 @@ autoridade: ao atualizar esta skill, comparar novamente com
 | Contas/auth | `users`, `admin_principal`, `auth_sessions` |
 | Campanhas e fichas | `campaigns`, `memberships`, `invitations`, `sheet_templates`, `sheet_versions`, `characters`, `character_fields`, `character_transfers` |
 | Regras e progressão | `rule_sets`, `rule_definitions`, `rule_books`, `rule_book_items`, `rule_book_backups`, `campaign_rule_books`, `xp_lotes`, `xp_estornos` |
-| Mesa e histórico | `sessions`, `turns`, `chat_messages`, `rolls`, `tests`, `notes`, `note_attachments`, `snapshots` |
+| Mesa e histórico | `sessions`, `turns`, `chat_messages`, `rolls`, `tests`, `notes`, `note_attachments`, `snapshots`, `combate_encontros`, `contadores_mortes` |
 | Patrimônio/economia | `inventory_entries`, `equipment_entries`, `item_templates`, `financial_accounts`, `vehicles`, `money_transactions`, `operacao_estornos`, `shops`, `shop_managers`, `shop_offers`, `shop_orders` |
 | Guildas | `guilds`, `guild_members`, `guild_invites` |
 | Internet diegética e pública | `internet_accounts`, `internet_contacts`, `internet_conversations`, `internet_participantes`, `internet_messages`, `internet_sites`, `internet_pages`, `internet_publicacoes`, `internet_publicacao_fontes`, `npc_pautas`, `internet_denuncias`, `internet_perfis`, `internet_patrocinios`, `internet_ao_vivo`, `internet_seguidores` |
+| Lugares & Editor Cartográfico | `world_places`, `place_types`, `travel_requests`, `world_packages` |
 | Território e instituições | `territories`, `civil_records`, `public_organs`, `org_members`, `civil_registry_events` |
-| Mundo Vivo e NPCs | `npc_lotes`, `npc_lote_itens`, `campaign_timeline`, `npc_memoria`, `trilha_controle` |
+| Mundo Vivo e NPCs | `npc_lotes`, `npc_lote_itens`, `campaign_timeline`, `campaign_relogio_mundo`, `relogio_comandos`, `npc_memoria`, `trilha_controle` |
 | Arquivos e operação | `folders`, `files`, `backups`, `server_settings`, `audit_logs`, `novidades`, `novidade_leituras` |
 
 Índices/únicos via `index()`/`uniqueIndex()` do drizzle — conferir no
@@ -63,7 +64,7 @@ Regras:
 - Migrações são **aditivas por convenção**, mas não presumir que cada
   arquivo só contém `CREATE`/`ALTER`: há migrations com backfill e
   alterações de dados. Revisar o SQL e os efeitos sobre dados antes de
-  aprovar. Na base consultada, o histórico chegou a `0061`; conferir o
+  aprovar. O histórico conta com 99 migrações (de `0000_...` a `0099_paginacao_loja_trabalho.sql`); conferir o
   maior prefixo real em `servidor/migrations/` no checkout atual.
 - `db:migrate` é aplicado pelo fluxo operacional de boot/upgrade e por
   `npm run db:migrate`. `npm run dev` executa `tsx watch src/index.ts`;
@@ -85,6 +86,9 @@ Regras:
 - Restauração exige digitar `RESTAURAR`, cria backup de segurança do
   estado atual e é aplicada no boot (`aplicar-restauracao.ts`) com o
   banco antigo preservado em `backups/pre_restore_*/` para rollback.
+- Ao restaurar campanhas externas em base existente, `lib/restaurar.ts`
+  remapeia `character.id` (`importado-${id}`), `membershipId` e `currentPlaceId`
+  para impedir colisão de chave primária e manter a integridade referencial.
 - `lib/validar-backup.ts`, `lib/protecao-backup.ts`,
   `lib/restaurar.ts`, `teste-backup-pre-migration.mjs`,
   `teste-integridade-sqlite.mjs` são os guardiões — não enfraquecer.

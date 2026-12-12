@@ -84,7 +84,7 @@ foi carregada pelos agentes.
 | Skill | Caminho | Conteúdo |
 |---|---|---|
 | `mestre-rpg-domain` | `skills/mestre-rpg-domain/SKILL.md` | Regras Caçadores & Caçados: biblioteca por campanha, D10, iniciativa, HP/Vitalidade, pontos/XP, defeitos/poderes, Sangue, ficha, economia, autoridade do Mestre |
-| `mestre-rpg-architecture` | `skills/mestre-rpg-architecture/SKILL.md` | Monorepo real: camadas servidor/site, portas, stack, fail-closed, chaves `__*`, migrations `0000–0061+` (confirmar última no código) e regra do Mundo Vivo |
+| `mestre-rpg-architecture` | `skills/mestre-rpg-architecture/SKILL.md` | Monorepo real: camadas servidor/site, portas, stack, fail-closed, chaves `__*`, migrations `0000–0099` (confirmar última no código) e regra do Mundo Vivo |
 | `mestre-rpg-database` | `skills/mestre-rpg-database/SKILL.md` | SQLite+Drizzle, migrações, backup/restauração, integridade, proibições destrutivas |
 | `mestre-rpg-realtime` | `skills/mestre-rpg-realtime/SKILL.md` | Socket.IO: rooms, mesa/Internet, rate limit, barreira de restauração, OOC×diegético e contrato Mundo Vivo (com distinção de implementação pendente) |
 | `mestre-rpg-ui-ux` | `skills/mestre-rpg-ui-ux/SKILL.md` | Terror & Mistério, tokens, telas por papel, mobile, WCAG |

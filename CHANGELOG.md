@@ -5,6 +5,11 @@ Formato baseado em Keep a Changelog; versionamento semântico.
 
 ## [Unreleased]
 
+### Changed
+- `mestre-rpg-database` (v1.2): atualizado para 119 tabelas e 99 migrations (até `0099_paginacao_loja_trabalho.sql`); adicionado domínio de Lugares & Editor Cartográfico (`world_places`, `world_packages`, `place_types`), Combate (`combate_encontros`, `contadores_mortes`) e Relógio do Mundo Vivo (`campaign_relogio_mundo`, `relogio_comandos`); documentada proteção contra violação de UNIQUE ao restaurar campanhas externas (`importado-${id}`, `membershipId`, `currentPlaceId`).
+- `mestre-rpg-architecture` (v1.2): atualizado catálogo de rotas (`lugares`, `territorio`, `trabalho`, `civil`, `orgaos`, `corridas`), bibliotecas de domínio (`relogio-mundo`, `mundo-vivo`, `npc-lotes`) e telas do site (`Lugares`, `Civil`, `Orgaos`, `Territorio`, `Trabalho`, `Corridas`, `EquipamentoArmazem`).
+- `AGENT_SKILLS_INVENTORY.md`: ajustada menção das migrações de arquitetura de 0061 para 0099.
+
 ### Added
 - Skill `mestre-rpg-agent-workflow`: papéis, distribuição, paralelismo,
   handoffs, evidência e regra de integração dos agentes.

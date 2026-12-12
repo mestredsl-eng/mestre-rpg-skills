@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   author: mestredsl-eng
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Mestre RPG — Arquitetura
@@ -30,9 +30,11 @@ mestre-rpg/                  (npm workspaces)
 │   │   │                    trava-instancia.ts, backup-pre-update.ts,
 │   │   │                    aplicar-restauracao.ts
 │   │   ├── lib/             domínio puro (regras, ficha, progressao,
-│   │   │                    vida, d10, regua, vtt, backup, permissões…)
+│   │   │                    vida, d10, regua, vtt, backup, permissões,
+│   │   │                    relogio-mundo, mundo-vivo, npc-lotes…)
 │   │   ├── routes/          REST /api/* (auth, campanhas, personagens,
 │   │   │                    mesa io, guildas, patrimônio, comércio,
+│   │   │                    lugares, território, trabalho, civil, órgãos,
 │   │   │                    internet, admin, saúde…)
 │   │   ├── sockets/         tempo real: index.ts (handshake/rooms),
 │   │   │                    mesa.ts (chat/testes/turnos/VTT),
@@ -44,7 +46,8 @@ mestre-rpg/                  (npm workspaces)
     └── src/
         ├── App.tsx, main.tsx, auth.tsx, socket.ts, ConexaoSocket.tsx
         ├── paginas/         telas por papel (Mesa, Campanha, Personagens,
-        │                    Internet, Guildas, Patrimonio, Admin…)
+        │                    Lugares, Internet, Guildas, Patrimonio,
+        │                    Civil, Orgaos, Territorio, Trabalho, Admin…)
         ├── componentes raiz D10.tsx, Dados.tsx, MesaDados*.tsx,
         │                    Vida.tsx, PainelSangue.tsx, ProgressaoXp.tsx…
         ├── estilos.css, identidade-visual.css, temasVisuais.ts,
